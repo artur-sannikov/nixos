@@ -30,6 +30,10 @@ let
       podman-old = import inputs.nixpkgs-podman {
         inherit (final.stdenv.hostPlatform) system;
       };
+
+      zotero-old = import inputs.nixpkgs-zotero {
+        inherit (final.stdenv.hostPlatform) system;
+      };
     })
   ]
   ++ builtins.attrValues self.overlays;
