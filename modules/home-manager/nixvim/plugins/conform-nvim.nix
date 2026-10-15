@@ -19,11 +19,14 @@
               "black"
               "isort"
             ];
+            quarto = [
+              "prettier_quarto"
+              "injected"
+            ];
             css = [ "prettier" ];
             html = [ "prettier" ];
             jinja = [ "djlint" ];
             javascript = [ "prettier" ];
-            quarto = [ "injected" ];
             rmd = [ "injected" ];
             markdown = [ "prettier" ];
             nix = [ "nixfmt" ];
@@ -34,10 +37,26 @@
             yaml = [ "prettier" ];
             "yaml.ansible" = [ "ansible-lint" ];
           };
-          formatters.ansible-lint.append_args = [
-            "--fix"
-            "all"
-          ];
+          formatters = {
+            prettier_quarto = {
+              command = "prettier";
+              args = [
+                "--stdin-filepath"
+                "$FILENAME"
+                "--parser"
+                "markdown"
+                "--prose-wrap"
+                "always"
+                "--print-width"
+                "80"
+              ];
+              stdin = true;
+            };
+            ansible-lint.append_args = [
+              "--fix"
+              "all"
+            ];
+          };
         };
       };
     };
