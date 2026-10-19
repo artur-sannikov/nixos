@@ -12,6 +12,8 @@ return {
         fmt(
             [[
       ```{r}
+      #| label:
+      #| echo: false
       <>
       ```
     ]],
