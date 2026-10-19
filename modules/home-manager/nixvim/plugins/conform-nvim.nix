@@ -20,14 +20,17 @@
               "isort"
             ];
             quarto = [
-              "prettier_quarto"
+              "prettier_notebook"
               "injected"
             ];
             css = [ "prettier" ];
             html = [ "prettier" ];
             jinja = [ "djlint" ];
             javascript = [ "prettier" ];
-            rmd = [ "injected" ];
+            rmd = [
+              "injected"
+              "prettier_notebook"
+            ];
             markdown = [ "prettier" ];
             nix = [ "nixfmt" ];
             r = [ "air" ];
@@ -38,7 +41,7 @@
             "yaml.ansible" = [ "ansible-lint" ];
           };
           formatters = {
-            prettier_quarto = {
+            prettier_notebook = {
               command = "prettier";
               args = [
                 "--stdin-filepath"
