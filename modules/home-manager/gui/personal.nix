@@ -8,7 +8,6 @@
     home.packages =
       with pkgs;
       [
-        audacity
         kdePackages.konversation
         moonlight-qt
         monero-gui
@@ -19,6 +18,7 @@
         tor-browser
       ]
       ++ (with pkgs.stable; [
+        audacity
         calibre
         flacon
       ]);
