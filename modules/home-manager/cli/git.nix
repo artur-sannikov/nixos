@@ -37,7 +37,7 @@
             tool = "nvim";
           };
           mergetool = {
-            promt = false;
+            prompt = false;
             "nvim" = {
               cmd = "nvim -d \"$BASE\" \"$LOCAL\" \"$REMOTE\" \"$MERGED\" -c 'wincmd w' 'wincmd J' -c 'norm ]c'";
             };
