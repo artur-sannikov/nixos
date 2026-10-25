@@ -29,7 +29,7 @@ let
   };
 
   overlays = [
-    (final: _: {
+    (final: prev: {
       stable = import inputs.nixpkgs-stable {
         inherit (final.stdenv.hostPlatform) system;
         config = nixpkgsConfig;
@@ -42,8 +42,14 @@ let
         inherit (final.stdenv.hostPlatform) system;
       };
 
-      zotero-old = import inputs.nixpkgs-zotero {
-        inherit (final.stdenv.hostPlatform) system;
+      # mcp 2.x breaks fastmcp-slim, so build mcp-nixos against mcp 1.x
+      # Upstream does it in https://github.com/NixOS/nixpkgs/pull/578808
+      mcp-nixos = prev.mcp-nixos.override {
+        python3Packages = prev.python3Packages.overrideScope (
+          pyFinal: _: {
+            mcp = pyFinal.mcp_1;
+          }
+        );
       };
     })
   ]
