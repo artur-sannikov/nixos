@@ -35,7 +35,7 @@ build host:
     nix build .#nixosConfigurations.{{ host }}.config.system.build.toplevel
 
 lint:
-    statix check --ignore hardware-configuration.nix .
+    statix check --ignore _hardware-configuration.nix .
 
 deploy host:
     #!/usr/bin/env bash
