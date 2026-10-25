@@ -21,8 +21,6 @@ branch.
 
 ## System Information
 
-**System Information:**
-
 - **Desktop environment:** KDE Plasma 6
 - **File systems:** BTRFS/ZFS
 - **Shell:** zsh
@@ -95,7 +93,7 @@ ssh-keygen -f ./id_ed25519
 pass insert --multiline --force nixos_anywhere_ed25519_hostkey < /tmp/id_ed25519
 nix-shell -p ssh-to-age --run 'cat /tmp/id_ed25519.pub | ssh-to-age'
 
-# Add the generate age key to .sops.yaml
+# Add the generated age key to .sops.yaml
 
 Then update the key
 sops --config ../nix-secrets/.sops.yaml updatekeys ../nix-secrets/secrets.yaml
@@ -116,8 +114,8 @@ passwd
 # insert root password
 ```
 
-During the installation you will be promoted to insert the root password
-several types.
+During the installation you will be prompted to insert the root password
+several times.
 
 ## Configuration Mirrors
 
