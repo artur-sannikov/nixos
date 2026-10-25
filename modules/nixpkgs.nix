@@ -11,10 +11,21 @@ let
     "vista-fonts"
     "wezterm.nvim"
     "zoom"
+
+    # To allow the build of Zotero 10
+    # See https://github.com/NixOS/nixpkgs/issues/568692
+    "firefox-esr-140-bin-unwrapped"
+  ];
+
+  # Zotero 10 runs on the prebuilt Firefox ESR 140
+  # See https://github.com/NixOS/nixpkgs/issues/568692
+  insecurePackages = [
+    "firefox-esr-140-bin-unwrapped"
   ];
 
   nixpkgsConfig = {
     allowUnfreePredicate = pkg: builtins.elem (inputs.nixpkgs.lib.getName pkg) unfreePackages;
+    allowInsecurePredicate = pkg: builtins.elem (inputs.nixpkgs.lib.getName pkg) insecurePackages;
   };
 
   overlays = [

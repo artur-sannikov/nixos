@@ -107,8 +107,6 @@
 
     nixpkgs-podman.url = "github:NixOS/nixpkgs/b153953686370a8dc14231db115b058b137644de";
 
-    # Zotero 10.0.2
-    nixpkgs-zotero.url = "github:NixOS/nixpkgs/7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

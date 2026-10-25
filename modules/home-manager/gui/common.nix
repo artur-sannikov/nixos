@@ -25,8 +25,7 @@
           seafile-client
           texstudio
           vlc
-        ])
-        # Zotero 10.0.2
-        ++ [ pkgs.zotero-old.zotero ];
+          zotero
+        ]);
     };
 }
