@@ -8,15 +8,6 @@
       sillytavern
       mullvad-vpn
     ];
-    users = {
-      users = {
-        artur = {
-          extraGroups = [
-            "input"
-          ];
-        };
-      };
-    };
     home-manager.users.artur.imports = with self.modules.homeManager; [
       email-personal
       gui-personal
