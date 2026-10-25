@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.earlyloom = {
+  flake.modules.nixos.earlyoom = {
     services.earlyoom = {
       enable = true;
     };

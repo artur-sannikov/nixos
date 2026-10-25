@@ -2,7 +2,7 @@
 {
   flake.modules.nixos.base = {
     imports = with inputs.self.modules.nixos; [
-      earlyloom
+      earlyoom
       nix-maintenance
       nixpkgs
       nix
