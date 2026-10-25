@@ -1,20 +1,11 @@
 {
   flake.modules.homeManager.cli =
-    { lib, pkgs, ... }:
+    { pkgs, ... }:
     {
-      programs = {
-        mcp = {
-          enable = true;
-          servers = {
-            mcp-nixos = {
-              command = lib.getExe pkgs.mcp-nixos;
-            };
-          };
-        };
-        opencode = {
-          enable = true;
-          enableMcpIntegration = true;
-        };
+      home.packages = [ pkgs.mcp-nixos ];
+
+      programs.opencode = {
+        enable = true;
       };
     };
 }
