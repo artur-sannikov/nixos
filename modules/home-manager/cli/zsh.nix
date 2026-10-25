@@ -19,9 +19,9 @@
               ignoreSpace = true;
             };
             shellAliases = {
-              ls = "exa";
-              l = "exa -lbF --git";
-              ll = "exa -lbF --git --icons";
+              ls = "eza";
+              l = "eza -lbF --git";
+              ll = "eza -lbF --git --icons";
               cat = "bat";
               c = "clear";
               cd = "z"; # Use zoxide instead of cd
