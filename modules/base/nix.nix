@@ -10,7 +10,6 @@
         # List of binary cache URLs that non-root users can use
         trusted-substituters = [
           "https://rstats-on-nix.cachix.org"
-          "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
         ];
         trusted-public-keys = [
           "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
