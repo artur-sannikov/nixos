@@ -50,7 +50,7 @@
             nextflow
             nixpkgs-review
             nodejs
-            self.packages.${pkgs.system}.nvim
+            self.packages.${pkgs.stdenv.hostPlatform.system}.nvim
             openssl
             opentofu
             pandoc
