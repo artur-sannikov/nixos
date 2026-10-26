@@ -21,7 +21,7 @@ branch.
 
 ## System Information
 
-- **Desktop environment:** KDE Plasma 6
+- **Desktop environments:** KDE Plasma 6, Niri + Noctalia
 - **File systems:** BTRFS/ZFS
 - **Shell:** zsh
 - **Terminal:** Kitty
