@@ -35,6 +35,7 @@ build host:
     nix build .#nixosConfigurations.{{ host }}.config.system.build.toplevel
 
 lint:
+    nix run nixpkgs#nixfmt-tree -- --ci .
     statix check --ignore _hardware-configuration.nix .
     deadnix --fail --exclude modules/hosts/**/_hardware-configuration.nix
 
