@@ -36,6 +36,7 @@ build host:
 
 lint:
     statix check --ignore _hardware-configuration.nix .
+    deadnix --fail --exclude modules/hosts/**/_hardware-configuration.nix
 
 deploy host:
     #!/usr/bin/env bash
