@@ -23,6 +23,7 @@
           excludePackages = with pkgs.kdePackages; [
             elisa
             konsole
+            kmail
             qrca
             plasma-browser-integration
           ];
