@@ -1,2 +1,5 @@
 .sops.yaml
 secrets.yaml
+
+result
+result-*
