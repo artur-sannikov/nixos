@@ -1,10 +1,8 @@
 { self, inputs, ... }:
 let
-  username = "artur";
-
   mkNode = hostName: {
     hostname = hostName;
-    sshUser = username;
+    sshUser = self.lib.username;
     interactiveSudo = false;
     profiles.system = {
       user = "root";
