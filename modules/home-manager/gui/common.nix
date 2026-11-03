@@ -16,11 +16,11 @@
           kdePackages.kcalc
           kdePackages.okular
           libreoffice-qt-fresh
+          onlyoffice-desktopeditors
         ])
         ++ (with pkgs; [
           mattermost-desktop
           obsidian
-          onlyoffice-desktopeditors
           qbittorrent
           seafile-client
           texstudio
