@@ -95,7 +95,7 @@ nix-shell -p ssh-to-age --run 'cat /tmp/id_ed25519.pub | ssh-to-age'
 
 # Add the generated age key to .sops.yaml
 
-Then update the key
+# Then update the key
 sops --config ../nix-secrets/.sops.yaml updatekeys ../nix-secrets/secrets.yaml
 
 # Update the flake in nixos main repo
