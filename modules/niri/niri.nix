@@ -387,16 +387,16 @@
                   ];
                 }
 
-                {
-                  window-rule._children = [
-                    {
-                      match._props.app-id = "brave-browser";
-                    }
-                    {
-                      open-maximized = true;
-                    }
-                  ];
-                }
+                # {
+                #   window-rule._children = [
+                #     {
+                #       match._props.app-id = "brave-browser";
+                #     }
+                #     {
+                #       open-maximized = true;
+                #     }
+                #   ];
+                # }
               ];
             };
           };

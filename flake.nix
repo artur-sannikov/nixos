@@ -100,6 +100,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Declarative flatpak
+    # https://github.com/gmodena/nix-flatpak
+    nix-flatpak = {
+      url = "github:gmodena/nix-flatpak/?ref=latest";
+    };
+
     dms = {
       url = "github:AvengeMedia/DankMaterialShell/stable";
       inputs.nixpkgs.follows = "nixpkgs";

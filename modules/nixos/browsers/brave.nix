@@ -1,5 +1,5 @@
 let
-  braveExtensions = [
+  chromiumExtensions = [
     "cjpalhdlnbpafiamejdnhcphjbkeiagm" # ublock origin
     "nngceckbapebfimnlniiiahkandclblb" # bitwarden
     "dbepggeogbaibhgnhhndojpepiihcmeb" # vimium
@@ -10,7 +10,7 @@ in
     programs = {
       chromium = {
         enable = true;
-        extensions = braveExtensions;
+        extensions = chromiumExtensions;
         defaultSearchProviderEnabled = true;
         defaultSearchProviderSearchURL = "https://noai.duckduckgo.com/?q={searchTerms}";
         # https://chromeenterprise.google/policies/
@@ -41,7 +41,7 @@ in
           # https://github.com/RKNF404/chromium-hardening-guide/blob/main/configs/Configuration.config
           HttpsOnlyMode = "force_enabled";
           DnsOverHttpsMode = "automatic";
-          ExtensionInstallAllowlist = braveExtensions;
+          ExtensionInstallAllowlist = chromiumExtensions;
           ExtensionInstallBlocklist = [ "*" ]; # Block all extensions by default
           RemoteAccessHostAllowRemoteAccessConnections = false;
           RemoteAccessHostFirewallTraversal = false;
@@ -88,26 +88,13 @@ in
             "it"
             "en-US"
           ];
-          # Brave stuff
-          BraveAIChatEnabled = false;
-          BraveNewsDisabled = true;
-          BraveP3AEnabled = false;
-          BraveRewardsDisabled = true;
-          BraveSpeedreaderEnabled = false;
-          BraveStatsPingEnabled = false;
-          BraveSyncUrl = "";
-          BraveTalkDisabled = true;
-          BraveVPNDisabled = true;
-          BraveWalletDisabled = true;
-          BraveWaybackMachineEnabled = false;
-          BraveWebDiscoveryEnabled = false;
-          TorDisabled = true;
-          BravePlaylistEnabled = false;
-
           # https://chromeenterprise.google/policies/#PromptForDownloadLocation
           PromptForDownloadLocation = false;
         };
       };
     };
+    # Enable flatpak runtime support only. Packages are managed per-user by
+    # nix-flatpak in the home-manager module.
+    services.flatpak.enable = true;
   };
 }
