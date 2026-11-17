@@ -9,7 +9,6 @@
       bluetooth
       fonts
       graphics
-      email
       fwupd
       nvme-rs
       nur
