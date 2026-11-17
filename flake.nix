@@ -106,11 +106,6 @@
       url = "github:gmodena/nix-flatpak/?ref=latest";
     };
 
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell/stable";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nixpkgs-podman.url = "github:NixOS/nixpkgs/b153953686370a8dc14231db115b058b137644de";
 
   };
