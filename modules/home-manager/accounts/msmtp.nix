@@ -1,17 +1,17 @@
 {
   flake.modules.homeManager.email =
+    { config, ... }:
     let
-      username = "artur";
       accountNames = [
         "work"
         "migadu"
       ];
-      msmtpLogFiles = map (name: "f /home/${username}/.cache/.msmtp_${name}.log 0644 - - -") accountNames;
+      msmtpLogFiles = map (name: "f ${config.xdg.cacheHome}/.msmtp_${name}.log 0644 - - -") accountNames;
       mkMsmtp = name: {
         enable = true;
         # Setting the log is imperative to be able to send email...
         extraConfig = {
-          logfile = "~/.cache/.msmtp_${name}.log";
+          logfile = "${config.xdg.cacheHome}/.msmtp_${name}.log";
         };
       };
     in
