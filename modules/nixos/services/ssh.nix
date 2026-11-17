@@ -5,7 +5,7 @@
         startAgent = true;
       };
     };
-    # Enables this when using Niri?
+    # Avoid conflicting with the OpenSSH agent enabled above
     services.gnome.gcr-ssh-agent.enable = false;
   };
 }
