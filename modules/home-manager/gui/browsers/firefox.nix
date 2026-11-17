@@ -63,15 +63,6 @@
                       advancedUserEnabled = true;
                     };
                   };
-                # TODO: hopefully one day it'll work
-                # "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = {
-                #   force = true;
-                #   settings = {
-                #     keyMappings = ''
-                #       unmap j
-                #     '';
-                #   };
-                # };
               };
             };
             search = {
