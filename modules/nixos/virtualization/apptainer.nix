@@ -1,5 +1,5 @@
 {
-  flake.modules.nixosModules.virtualization = { pkgs, ... }: {
+  flake.modules.nixos.virtualization = { pkgs, ... }: {
     programs = {
       singularity = {
         enable = true;
