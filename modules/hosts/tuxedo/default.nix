@@ -1,12 +1,11 @@
 {
-  config,
   inputs,
   self,
   ...
 }:
 {
   flake = {
-    nixosConfigurations.tuxedo = config.flake.lib.mkNixos {
+    nixosConfigurations.tuxedo = self.lib.mkNixos {
       hostName = "tuxedo";
       modules = [
         # Host-specific hardware and disk configurations

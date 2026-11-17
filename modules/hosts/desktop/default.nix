@@ -1,12 +1,11 @@
 {
-  config,
   inputs,
   self,
   ...
 }:
 {
   flake = {
-    nixosConfigurations.desktop = config.flake.lib.mkNixos {
+    nixosConfigurations.desktop = self.lib.mkNixos {
       hostName = "desktop";
       modules = [
         # Host-specific hardware and disk configurations

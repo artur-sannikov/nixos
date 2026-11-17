@@ -1,12 +1,11 @@
 {
-  config,
   inputs,
   self,
   ...
 }:
 {
   flake = {
-    nixosConfigurations.ty = config.flake.lib.mkNixos {
+    nixosConfigurations.ty = self.lib.mkNixos {
       hostName = "ty";
       modules = [
         ./_hardware-configuration.nix

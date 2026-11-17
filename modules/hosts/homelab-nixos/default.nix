@@ -1,12 +1,11 @@
 {
-  config,
   inputs,
   self,
   ...
 }:
 {
   flake = {
-    nixosConfigurations.homelab-nixos = config.flake.lib.mkNixos {
+    nixosConfigurations.homelab-nixos = self.lib.mkNixos {
       hostName = "homelab-nixos";
       modules = [
         # Host-specific hardware and disk configurations
