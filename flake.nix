@@ -105,9 +105,6 @@
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak/?ref=latest";
     };
-
-    nixpkgs-podman.url = "github:NixOS/nixpkgs/b153953686370a8dc14231db115b058b137644de";
-
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
