@@ -1,5 +1,7 @@
 .sops.yaml
 secrets.yaml
 
+.direnv/
+
 result
 result-*
