@@ -15,12 +15,6 @@
     };
 
     users = {
-      users = {
-        immich = {
-          isSystemUser = true;
-          group = "immich";
-        };
-      };
       groups = {
         immich = {
           gid = 1002;
