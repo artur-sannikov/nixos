@@ -10,6 +10,8 @@
     let
       forgejoRootUrl = "https://forgejo.${inputs.nix-secrets.domain}";
       forgejoDomain = "git.${inputs.nix-secrets.domain}";
+      # Caddy reverse proxy
+      caddyProxyIp = "192.168.40.26";
     in
     {
       imports = [ self.modules.nixos.forgejo-common ];
@@ -36,6 +38,7 @@
           settings.server = {
             DOMAIN = forgejoDomain;
             ROOT_URL = forgejoRootUrl;
+            REVERSE_PROXY_TRUSTED_PROXIES = caddyProxyIp;
           };
         };
 
@@ -153,7 +156,10 @@
       networking = {
         firewall = {
           enable = true;
-          allowedTCPPorts = [ 3000 ]; # Forgejo
+          # Forgejo is only reachable from the Caddy proxy.
+          extraCommands = ''
+            iptables -A nixos-fw -s ${caddyProxyIp} -p tcp --dport 3000 -j nixos-fw-accept
+          '';
         };
       };
     };
