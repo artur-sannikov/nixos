@@ -12,8 +12,6 @@
           # javascript template files look better with javascript
           # parser
           ".*\.js\.j2" = "js";
-        };
-        pattern = {
           ".*/.github/workflows/.*%.ya?ml" = "yaml.ghaction";
           ".*/.forgejo/workflows/.*%.ya?ml" = "yaml.ghaction";
         };
@@ -22,8 +20,6 @@
         coc_filetype_map = {
           "yaml.ansible" = "ansible";
         };
-      };
-      globals = {
         mapleader = " ";
         maplocalleader = " ";
       };
