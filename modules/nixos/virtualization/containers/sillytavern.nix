@@ -8,7 +8,7 @@
           sillytavern = {
             image = "ghcr.io/sillytavern/sillytavern:latest";
             ports = [
-              "8000:8000"
+              "127.0.0.1:8000:8000"
             ];
             labels = {
               "io.containers.autoupdate" = "registry";
