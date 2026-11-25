@@ -14,7 +14,7 @@
             chunks = "curly";
           };
           codeRunner = {
-            # Use iron.nvim
+            # Use yarepl.nvim
             enabled = false;
           };
         };
