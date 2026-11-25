@@ -11,7 +11,7 @@
         # Move line up
         mode = "n";
         key = "<C-k>";
-        action = ">:move .-2<CR>==";
+        action = ":move .-2<CR>==";
       }
       {
         # Move selected lines down
