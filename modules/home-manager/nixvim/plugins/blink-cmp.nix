@@ -55,7 +55,7 @@
                 "scroll_documentation_up"
                 "fallback_to_mappings"
               ];
-              "<C-y" = [
+              "<C-y>" = [
                 "select_and_accept"
                 "fallback_to_mappings"
               ];
