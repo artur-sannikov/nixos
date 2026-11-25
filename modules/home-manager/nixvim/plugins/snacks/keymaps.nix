@@ -19,15 +19,6 @@
         };
       }
       {
-        mode = "n";
-        key = "<leader>gc";
-        action = "<cmd>Telescope git_commits<cr>";
-        options = {
-          silent = true;
-          desc = "Telescope search commits";
-        };
-      }
-      {
         key = "<leader>gl";
         mode = "n";
         action.__raw = ''

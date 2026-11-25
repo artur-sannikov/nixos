@@ -3,8 +3,8 @@
     { pkgs, ... }:
     {
       extraPackages = with pkgs; [
-        fd # For Telescope
-        ripgrep # For Telescope
+        fd # For the Snacks picker
+        ripgrep # For the Snacks picker
         luaPackages.tree-sitter-cli
       ];
       filetype = {
@@ -64,7 +64,6 @@
               markview = true;
               neogit = true;
               treesitter_context = true;
-              telescope = true;
               gitsigns = true;
               octo = true;
             };

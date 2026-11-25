@@ -22,7 +22,6 @@
                   icon = "󰱽 ";
                   key = "fd";
                   desc = "Find File";
-                  # Move from Telescope???
                   action = ":lua Snacks.picker.files()";
                 }
                 {
