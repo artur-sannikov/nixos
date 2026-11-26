@@ -408,11 +408,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795534022,
-        "narHash": "sha256-xkRZ+PcPWaAyf9YrEBszYD5w2S6/Ac2tIfsufzd4dEQ=",
+        "lastModified": 1795618997,
+        "narHash": "sha256-d9Osol//t6hqeo1xlspsYMbhTJK507h6t0EmPyF5Db0=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b56bcd042b5e69ad188eca20d9bec1bfbf3dd453",
+        "rev": "6a13737c0ed27c7c285f59e3be423ed972aa605f",
         "type": "github"
       },
       "original": {
@@ -596,11 +596,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1795569095,
-        "narHash": "sha256-qMxSrw6WlSBNVjf9CPY4KZC/W8RxwkhjvXTXCCiFl0A=",
+        "lastModified": 1795655227,
+        "narHash": "sha256-Vl0gfBAzNasX21kD+MhrX5CpjHu7ZCBgxL2/bHrJOnA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0e8f398c3726247561d9ee55d4f75ba38256fdf8",
+        "rev": "4af44b4a61d1f974f2e11b11e3ce7e41176e853f",
         "type": "github"
       },
       "original": {
@@ -610,7 +610,7 @@
         "type": "github"
       }
     },
-    "nixpkgs-stable_2": {
+    "nixpkgs-stable": {
       "locked": {
         "lastModified": 1795370043,
         "narHash": "sha256-s/0jq8usZtLVOolYBwmyUmd3JsfAu7w3FU+a0dgMqSY=",
@@ -731,11 +731,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795569375,
-        "narHash": "sha256-wZrIIPbqPo4WtNwSuwtCIC0idKFLvSJbfgHHo2WYHak=",
+        "lastModified": 1795655031,
+        "narHash": "sha256-dvT2LpCIPIh7APAl3YU/AcgC4j8FJbHva073IbgHYIg=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "b1e2de41814ecdfbc90429984663ae82be084e13",
+        "rev": "fce62aaa9459deb5b79807558c2770061c83be40",
         "type": "github"
       },
       "original": {
@@ -829,7 +829,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_4",
         "nixpkgs-master": "nixpkgs-master",
-        "nixpkgs-stable": "nixpkgs-stable_2",
+        "nixpkgs-stable": "nixpkgs-stable",
         "nixvim": "nixvim",
         "nur": "nur",
         "plasma-manager": "plasma-manager",
