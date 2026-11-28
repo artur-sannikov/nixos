@@ -9,6 +9,9 @@
         virtualHosts = {
           "cache.asannikov.com" = {
             extraConfig = ''
+              header {
+                Strict-Transport-Security "max-age=31536000"
+              }
               reverse_proxy http://localhost:8080
             '';
           };

@@ -10,6 +10,10 @@
           ntfyShConfig = {
             # https://docs.ntfy.sh/config/#nginxapache2caddy
             extraConfig = ''
+               @https protocol https
+               header @https {
+                 Strict-Transport-Security "max-age=31536000"
+               }
                reverse_proxy http://localhost:7070
                @httpget {
                   protocol http
