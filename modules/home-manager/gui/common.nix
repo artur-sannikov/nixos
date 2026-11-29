@@ -17,6 +17,7 @@
           kdePackages.okular
           libreoffice-qt-fresh
           onlyoffice-desktopeditors
+          retext
         ])
         ++ (with pkgs; [
           mattermost-desktop
