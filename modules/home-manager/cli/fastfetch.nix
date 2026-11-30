@@ -2,6 +2,29 @@
   flake.modules.homeManager.cli =
     let
       esc = builtins.fromJSON ''"\u001b"'';
+
+      keyColor = "34";
+
+      colorDots = "${esc}[90m  ${esc}[31m  ${esc}[32m  ${esc}[33m  ${esc}[34m  ${esc}[35m  ${esc}[36m  ${esc}[37m";
+
+      colorDotsModule = {
+        type = "custom";
+        format = colorDots;
+      };
+
+      sectionHeader = title: {
+        type = "custom";
+        format = "{#90}┌{$1} ${title} {$1}{$1}┐{#}";
+      };
+
+      sectionFooter = {
+        type = "custom";
+        format = "{#90}└{$1}────────────────────────{$1}┘{#}";
+      };
+
+      section = title: entries: [
+        (sectionHeader title)
+      ] ++ entries ++ [ sectionFooter ];
     in
     {
       programs = {
@@ -13,140 +36,88 @@
             display = {
               separator = " ";
               constants = [ "──────────────" ];
+              color.keys = keyColor;
             };
 
-            modules = [
-              {
-                type = "custom";
-                format = "${esc}[90m  ${esc}[31m  ${esc}[32m  ${esc}[33m  ${esc}[34m  ${esc}[35m  ${esc}[36m  ${esc}[37m";
-              }
-
-              "break"
-
-              {
-                type = "custom";
-                format = "{#90}┌{$1} Software {$1}{$1}┐{#}";
-              }
-
-              {
-                type = "os";
-                key = " ";
-                keyColor = "34";
-              }
-
-              {
-                type = "kernel";
-                key = " ";
-                keyColor = "34";
-              }
-
-              {
-                type = "de";
-                key = " ";
-                keyColor = "34";
-              }
-
-              {
-                type = "wm";
-                key = " ";
-                keyColor = "34";
-              }
-
-              {
-                type = "shell";
-                key = " ";
-                keyColor = "34";
-              }
-
-              {
-                type = "terminal";
-                key = " ";
-                keyColor = "34";
-              }
-
-              {
-                type = "terminalfont";
-                key = " ";
-                keyColor = "34";
-              }
-
-              {
-                type = "version";
-                key = "{icon} ";
-                keyColor = "34";
-                format = "fastfetch v{version}";
-              }
-
-              {
-                type = "command";
-                key = " ";
-                keyColor = "34";
-                text = "echo nvim $(nvim --version | head -1 | awk '{print $2}')";
-              }
-
-              {
-                type = "icons";
-                key = " ";
-                keyColor = "34";
-                format = "{icons1}";
-              }
-
-              {
-                type = "custom";
-                format = "{#90}└{$1}────────────────────────{$1}┘{#}";
-              }
-
-              {
-                type = "custom";
-                format = "{#90}┌{$1} Hardware {$1}{$1}┐{#}";
-              }
-
-              {
-                type = "cpu";
-                key = " ";
-                keyColor = "34";
-                format = "{name} ({cores-physical}C/{cores-logical}T) @ {freq-max}";
-              }
-
-              {
-                type = "gpu";
-                key = " ";
-                keyColor = "34";
-                format = "{name} [{type}]";
-              }
-
-              {
-                type = "display";
-                key = " ";
-                keyColor = "34";
-              }
-
-              {
-                type = "memory";
-                key = "󰍛 ";
-                keyColor = "34";
-              }
-
-              {
-                type = "disk";
-                key = " ";
-                keyColor = "34";
-              }
-
-              {
-                type = "custom";
-                format = "{#90}└{$1}────────────────────────{$1}┘{#}";
-              }
-
-              "break"
-
-              {
-                type = "custom";
-                format = "${esc}[90m  ${esc}[31m  ${esc}[32m  ${esc}[33m  ${esc}[34m  ${esc}[35m  ${esc}[36m  ${esc}[37m";
-              }
-
-              "break"
-            ];
+            modules =
+              [
+                colorDotsModule
+                "break"
+              ]
+              ++ section "Software" [
+                {
+                  type = "os";
+                  key = " ";
+                }
+                {
+                  type = "kernel";
+                  key = " ";
+                }
+                {
+                  type = "de";
+                  key = " ";
+                }
+                {
+                  type = "wm";
+                  key = " ";
+                }
+                {
+                  type = "shell";
+                  key = " ";
+                }
+                {
+                  type = "terminal";
+                  key = " ";
+                }
+                {
+                  type = "terminalfont";
+                  key = " ";
+                }
+                {
+                  type = "version";
+                  key = "{icon} ";
+                  format = "fastfetch v{version}";
+                }
+                {
+                  type = "command";
+                  key = " ";
+                  text = "echo nvim $(nvim --version | head -1 | awk '{print $2}')";
+                }
+                {
+                  type = "icons";
+                  key = " ";
+                  format = "{icons1}";
+                }
+              ]
+              ++ section "Hardware" [
+                {
+                  type = "cpu";
+                  key = " ";
+                  format = "{name} ({cores-physical}C/{cores-logical}T) @ {freq-max}";
+                }
+                {
+                  type = "gpu";
+                  key = " ";
+                  format = "{name} [{type}]";
+                }
+                {
+                  type = "display";
+                  key = " ";
+                }
+                {
+                  type = "memory";
+                  key = "󰍛 ";
+                }
+                {
+                  type = "disk";
+                  key = " ";
+                }
+              ]
+              ++ [
+                "break"
+                colorDotsModule
+                "break"
+              ];
           };
         };
       };
