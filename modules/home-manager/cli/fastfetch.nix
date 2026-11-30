@@ -63,7 +63,12 @@
               }
               {
                 type = "wm";
-                key = " ";
+                key = " ";
+              }
+              {
+                type = "command";
+                key = "󰖔 ";
+                text = "noctalia --version | awk '{sub(/^v/, \"\", $2); print \"Noctalia \" $2}'";
               }
               {
                 type = "shell";
