@@ -25,7 +25,10 @@
               name = "UbuntuSans Nerd Font";
               package = pkgs.nerd-fonts.ubuntu-sans;
             };
-            sansSerif = serif;
+            sansSerif = {
+              name = "Inter";
+              package = pkgs.inter;
+            };
             monospace = {
               name = "Iosevka Nerd Font Mono";
               package = pkgs.nerd-fonts.iosevka;
