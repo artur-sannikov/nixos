@@ -3,33 +3,17 @@
     let
       esc = builtins.fromJSON ''"\u001b"'';
 
-      keyColor = "34";
-      sectionTitleColor = "bold_blue";
-
-      colorDots = "${esc}[90m  ${esc}[31m  ${esc}[32m  ${esc}[33m  ${esc}[34m  ${esc}[35m  ${esc}[36m  ${esc}[37m";
-
-      colorDotsModule = {
+      sectionTitle = title: {
         type = "custom";
-        format = colorDots;
+        format = "${esc}[1m{##8AADF4}${title}${esc}[0m{#}";
       };
 
-      sectionHeader = title: {
-        type = "custom";
-        format = "{#90}┌{$1} {#${sectionTitleColor}}${title}{#90} {$1}{$1}┐{#}";
+      colorDots = {
+        type = "colors";
+        symbol = "circle";
+        brightness = "normal";
+        paddingLeft = 2;
       };
-
-      sectionFooter = {
-        type = "custom";
-        format = "{#90}└{$1}────────────────────────{$1}┘{#}";
-      };
-
-      section =
-        title: entries:
-        [
-          (sectionHeader title)
-        ]
-        ++ entries
-        ++ [ sectionFooter ];
     in
     {
       programs = {
@@ -38,90 +22,89 @@
           settings = {
             "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
 
+            logo = {
+              type = "builtin";
+              source = "nixos";
+            };
+
             display = {
-              separator = " ";
-              constants = [ "──────────────" ];
-              color.keys = keyColor;
+              separator = " · ";
+              color = {
+                keys = "#A5ADCB";
+                output = "#CAD3F5";
+                separator = "#494D64";
+              };
             };
 
             modules = [
-              colorDotsModule
+              colorDots
               "break"
-            ]
-            ++ section "Software" [
+              (sectionTitle "Software")
               {
                 type = "os";
-                key = " ";
+                key = "";
               }
               {
                 type = "kernel";
-                key = " ";
+                key = "";
               }
               {
                 type = "de";
-                key = " ";
+                key = "";
               }
               {
                 type = "wm";
-                key = " ";
+                key = "";
               }
               {
                 type = "command";
-                key = "󰖔 ";
+                key = "󰖔";
                 text = "noctalia --version | awk '{sub(/^v/, \"\", $2); print \"Noctalia \" $2}'";
               }
               {
                 type = "shell";
-                key = " ";
+                key = "";
               }
               {
                 type = "terminal";
-                key = " ";
+                key = "";
               }
               {
                 type = "terminalfont";
-                key = " ";
+                key = "";
               }
               {
                 type = "version";
-                key = "{icon} ";
+                key = "{icon}";
                 format = "fastfetch v{version}";
               }
               {
                 type = "command";
-                key = " ";
+                key = "";
                 text = "echo nvim $(nvim --version | head -1 | awk '{print $2}')";
               }
-              {
-                type = "icons";
-                key = " ";
-                format = "{icons1}";
-              }
-            ]
-            ++ section "Hardware" [
+              "break"
+              (sectionTitle "Hardware")
               {
                 type = "cpu";
-                key = " ";
+                key = "";
                 format = "{name} ({cores-physical}C/{cores-logical}T) @ {freq-max}";
               }
               {
                 type = "gpu";
-                key = " ";
+                key = "";
                 format = "{name} [{type}]";
               }
               {
                 type = "display";
-                key = " ";
+                key = "";
               }
               {
                 type = "memory";
-                key = "󰍛 ";
+                key = "󰍛";
               }
-            ]
-            ++ [
               "break"
-              colorDotsModule
-              "break"
+              colorDots
             ];
           };
         };
