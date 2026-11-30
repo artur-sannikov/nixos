@@ -23,9 +23,13 @@
         format = "{#90}└{$1}────────────────────────{$1}┘{#}";
       };
 
-      section = title: entries: [
-        (sectionHeader title)
-      ] ++ entries ++ [ sectionFooter ];
+      section =
+        title: entries:
+        [
+          (sectionHeader title)
+        ]
+        ++ entries
+        ++ [ sectionFooter ];
     in
     {
       programs = {
@@ -40,85 +44,80 @@
               color.keys = keyColor;
             };
 
-            modules =
-              [
-                colorDotsModule
-                "break"
-              ]
-              ++ section "Software" [
-                {
-                  type = "os";
-                  key = " ";
-                }
-                {
-                  type = "kernel";
-                  key = " ";
-                }
-                {
-                  type = "de";
-                  key = " ";
-                }
-                {
-                  type = "wm";
-                  key = " ";
-                }
-                {
-                  type = "shell";
-                  key = " ";
-                }
-                {
-                  type = "terminal";
-                  key = " ";
-                }
-                {
-                  type = "terminalfont";
-                  key = " ";
-                }
-                {
-                  type = "version";
-                  key = "{icon} ";
-                  format = "fastfetch v{version}";
-                }
-                {
-                  type = "command";
-                  key = " ";
-                  text = "echo nvim $(nvim --version | head -1 | awk '{print $2}')";
-                }
-                {
-                  type = "icons";
-                  key = " ";
-                  format = "{icons1}";
-                }
-              ]
-              ++ section "Hardware" [
-                {
-                  type = "cpu";
-                  key = " ";
-                  format = "{name} ({cores-physical}C/{cores-logical}T) @ {freq-max}";
-                }
-                {
-                  type = "gpu";
-                  key = " ";
-                  format = "{name} [{type}]";
-                }
-                {
-                  type = "display";
-                  key = " ";
-                }
-                {
-                  type = "memory";
-                  key = "󰍛 ";
-                }
-                {
-                  type = "disk";
-                  key = " ";
-                }
-              ]
-              ++ [
-                "break"
-                colorDotsModule
-                "break"
-              ];
+            modules = [
+              colorDotsModule
+              "break"
+            ]
+            ++ section "Software" [
+              {
+                type = "os";
+                key = " ";
+              }
+              {
+                type = "kernel";
+                key = " ";
+              }
+              {
+                type = "de";
+                key = " ";
+              }
+              {
+                type = "wm";
+                key = " ";
+              }
+              {
+                type = "shell";
+                key = " ";
+              }
+              {
+                type = "terminal";
+                key = " ";
+              }
+              {
+                type = "terminalfont";
+                key = " ";
+              }
+              {
+                type = "version";
+                key = "{icon} ";
+                format = "fastfetch v{version}";
+              }
+              {
+                type = "command";
+                key = " ";
+                text = "echo nvim $(nvim --version | head -1 | awk '{print $2}')";
+              }
+              {
+                type = "icons";
+                key = " ";
+                format = "{icons1}";
+              }
+            ]
+            ++ section "Hardware" [
+              {
+                type = "cpu";
+                key = " ";
+                format = "{name} ({cores-physical}C/{cores-logical}T) @ {freq-max}";
+              }
+              {
+                type = "gpu";
+                key = " ";
+                format = "{name} [{type}]";
+              }
+              {
+                type = "display";
+                key = " ";
+              }
+              {
+                type = "memory";
+                key = "󰍛 ";
+              }
+            ]
+            ++ [
+              "break"
+              colorDotsModule
+              "break"
+            ];
           };
         };
       };
