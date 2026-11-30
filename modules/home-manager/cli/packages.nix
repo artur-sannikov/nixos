@@ -33,7 +33,6 @@
             gitleaks
             gnumake
             go
-            hadolint
             htmlhint
             hugo
             hyperfine
@@ -93,6 +92,7 @@
             zip
           ]
           ++ (with pkgs.stable; [
+            hadolint
             multiqc
           ]);
       };
