@@ -4,6 +4,7 @@
       esc = builtins.fromJSON ''"\u001b"'';
 
       keyColor = "34";
+      sectionTitleColor = "bold_blue";
 
       colorDots = "${esc}[90m  ${esc}[31m  ${esc}[32m  ${esc}[33m  ${esc}[34m  ${esc}[35m  ${esc}[36m  ${esc}[37m";
 
@@ -14,7 +15,7 @@
 
       sectionHeader = title: {
         type = "custom";
-        format = "{#90}┌{$1} ${title} {$1}{$1}┐{#}";
+        format = "{#90}┌{$1} {#${sectionTitleColor}}${title}{#90} {$1}{$1}┐{#}";
       };
 
       sectionFooter = {
