@@ -1,3 +1,18 @@
+let
+  # Catppuccin Mocha palette
+  mocha = {
+    base = "#1E1E2E";
+    text = "#CDD6F4";
+    lavender = "#B4BEFE";
+    blue = "#89B4FA";
+    green = "#A6E3A1";
+    yellow = "#F9E2AF";
+    teal = "#94E2D5";
+    sky = "#89DCEB";
+    maroon = "#EBA0AC";
+    sapphire = "#74C7EC";
+  };
+in
 {
   flake.modules.homeManager.noctalia = {
     programs = {
@@ -77,16 +92,15 @@
             high_contrast = false; # enable high contrast mode for visually impaired
           };
           widget = {
-            # For reference colors see https://catppuccin.com/palette/
             cpu = {
               capsule = true;
-              capsule_fill = "#B7BDF8";
-              color = "#24273A";
+              capsule_fill = mocha.lavender;
+              color = mocha.base;
             };
             ram = {
               capsule = true;
-              capsule_fill = "#8AADF4";
-              color = "#24273A";
+              capsule_fill = mocha.blue;
+              color = mocha.base;
             };
             clock = {
               format = "  %A, %e %B %H:%M";
@@ -97,48 +111,48 @@
 
             battery = {
               capsule = true;
-              capsule_fill = "#A6DA95";
-              color = "#24273A";
+              capsule_fill = mocha.green;
+              color = mocha.base;
               hide_when_full = true;
               hide_when_plugged = false;
             };
             bluetooth = {
               capsule = true;
-              capsule_fill = "#8AADF4";
-              color = "#24273A";
+              capsule_fill = mocha.blue;
+              color = mocha.base;
             };
             brightness = {
               capsule = true;
-              capsule_fill = "#EED49F";
-              color = "#24273A";
+              capsule_fill = mocha.yellow;
+              color = mocha.base;
             };
             keyboard_layout = {
               capsule = true;
-              capsule_fill = "#B7BDF8";
-              color = "#24273A";
+              capsule_fill = mocha.lavender;
+              color = mocha.base;
             };
             network = {
               capsule = true;
-              capsule_fill = "#8BD5CA";
+              capsule_fill = mocha.teal;
               capsule_radius = "auto";
-              color = "#24273A";
+              color = mocha.base;
               show_label = false;
             };
             nightlight = {
-              capsule_fill = "#91D7E3";
+              capsule_fill = mocha.sky;
             };
             notifications = {
-              capsule_fill = "#EE99A0";
+              capsule_fill = mocha.maroon;
               hide_when_no_unread = true;
             };
             session = {
-              color = "#CAD3F5";
-              icon_color = "#CAD3F5";
+              color = mocha.text;
+              icon_color = mocha.text;
             };
             volume = {
               capsule = true;
-              capsule_fill = "#74C7EC";
-              color = "#1E1E2E";
+              capsule_fill = mocha.sapphire;
+              color = mocha.base;
             };
           };
           nightlight = {
