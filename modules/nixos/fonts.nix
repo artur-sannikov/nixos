@@ -5,7 +5,7 @@
       fontconfig = {
         useEmbeddedBitmaps = true;
       };
-      packages = with pkgs.stable; [
+      packages = with pkgs; [
         corefonts
         dejavu_fonts
         font-awesome
