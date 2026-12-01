@@ -4,13 +4,13 @@
       oil = {
         enable = true;
         settings = {
-          deleteToTrash = true;
+          delete_to_trash = true;
           float = {
             padding = 2;
-            maxWidth = 0;
-            maxHeight = 0;
+            max_width = 0;
+            max_height = 0;
             border = "rounded";
-            winOptions = {
+            win_options = {
               winblend = 0;
             };
           };
