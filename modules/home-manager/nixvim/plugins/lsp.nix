@@ -58,22 +58,6 @@
             enable = true;
           };
 
-          # nix
-          nixd = {
-            enable = true;
-            settings =
-              let
-                flake = "(builtins.getFlake (builtins.toString ./.))";
-              in
-              {
-                formatting.command = [ "nixfmt" ];
-                options = {
-                  nixos.expr = "${flake}.nixosConfigurations.desktop.options";
-                  home-manager.expr = "${flake}.nixosConfigurations.desktop.options.home-manager.users.type.getSubOptions []";
-                };
-              };
-          };
-
           # toml
           taplo = {
             enable = true;
@@ -107,6 +91,37 @@
           # LaTeX
           texlab = {
             enable = true;
+          };
+        };
+      };
+    };
+
+    lsp = {
+      servers = {
+        # nix
+        nixd = {
+          enable = true;
+          config.settings.nixd =
+            let
+              flake = "(builtins.getFlake (builtins.toString ./.))";
+            in
+            {
+              formatting.command = [ "nixfmt" ];
+              options = {
+                nixos.expr = "${flake}.nixosConfigurations.desktop.options";
+                home-manager.expr = "${flake}.nixosConfigurations.desktop.options.home-manager.users.type.getSubOptions []";
+              };
+            };
+        };
+
+        # typst
+        tinymist = {
+          enable = true;
+          config = {
+            exportPdf = "onSave";
+            formatterMode = "typstyle";
+            formatterProseWrap = true;
+            formatterPrintWidth = 80;
           };
         };
       };
