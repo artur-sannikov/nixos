@@ -2,13 +2,11 @@ let
   theme = import ./_theme.nix;
   inherit (theme) mocha;
 
-  mkCapsule =
-    fill:
-    {
-      capsule = true;
-      capsule_fill = fill;
-      color = mocha.base;
-    };
+  mkCapsule = fill: {
+    capsule = true;
+    capsule_fill = fill;
+    color = mocha.base;
+  };
 in
 {
   flake.modules.homeManager.noctalia = {
