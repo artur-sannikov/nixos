@@ -3,6 +3,8 @@
     plugins = {
       octo = {
         enable = true;
+        # Default is Telescope
+        settings.picker = "snacks";
       };
     };
     keymaps = [
