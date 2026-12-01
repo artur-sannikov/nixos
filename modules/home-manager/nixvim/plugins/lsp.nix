@@ -8,23 +8,6 @@
         enable = true;
         inlayHints = true;
         servers = {
-          # ansiblels = {
-          #   enable = true;
-          #   package = pkgs.callPackage ./ansible-language-server/package.nix { };
-          #   config = {
-          #     settings.ansible = {
-          #       useFullyQualifiedCollectionNames = true;
-          #     };
-          #   };
-          # };
-          # ansiblels = {
-          #   enable = true;
-          #   package = pkgs.ansible-language-server;
-          #   filetypes = [
-          #     "yaml.ansible"
-          #   ];
-          # };
-
           lua_ls = {
             enable = true;
           };
@@ -98,6 +81,20 @@
 
     lsp = {
       servers = {
+        # ansible
+        ansiblels = {
+          enable = true;
+          package = null;
+          config.settings.ansible = {
+            useFullyQualifiedCollectionNames = true;
+            python.interpreterPath = "python3";
+            validation.lint = {
+              enabled = true;
+              path = "ansible-lint";
+            };
+          };
+        };
+
         # nix
         nixd = {
           enable = true;

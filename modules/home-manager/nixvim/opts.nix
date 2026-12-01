@@ -7,6 +7,9 @@
         ripgrep # For the Snacks picker
         nixfmt
         luaPackages.tree-sitter-cli
+        ansible
+        ansible-lint
+        ansible-language-server
       ];
       filetype = {
         pattern = {
