@@ -18,9 +18,6 @@
         };
       };
       globals = {
-        coc_filetype_map = {
-          "yaml.ansible" = "ansible";
-        };
         mapleader = " ";
         maplocalleader = " ";
       };
@@ -60,7 +57,6 @@
             # https://github.com/catppuccin/nvim/tree/main/lua/catppuccin/groups/integrations
             integrations = {
               blink_cmp = true;
-              coc_nvim = true;
               diff_view = true;
               fzf = true;
               markview = true;
