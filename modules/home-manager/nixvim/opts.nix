@@ -5,6 +5,7 @@
       extraPackages = with pkgs; [
         fd # For the Snacks picker
         ripgrep # For the Snacks picker
+        nixfmt
         luaPackages.tree-sitter-cli
       ];
       filetype = {
