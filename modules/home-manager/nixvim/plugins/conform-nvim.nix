@@ -60,6 +60,14 @@
               "all"
             ];
           };
+    plugins.conform-nvim = {
+      enable = true;
+      settings = {
+        formatters_by_ft = {
+          python = [
+            "ruff_organize_imports"
+            "ruff_format"
+          ];
         };
       };
     };

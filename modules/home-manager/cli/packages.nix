@@ -59,7 +59,6 @@
             pre-commit
             prettier
             proton-vpn-cli
-            pylint
             python313Packages.huggingface-hub
             python313Packages.pip
             radian

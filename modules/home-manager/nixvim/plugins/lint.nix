@@ -14,7 +14,6 @@
             "statix"
             "deadnix"
           ];
-          python = [ "pylint" ];
           terraform = [ "tflint" ];
           text = [ "vale" ];
           yaml = [ "yamllint" ];

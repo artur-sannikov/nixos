@@ -54,7 +54,7 @@
           bashls.enable = true;
 
           # Python
-          pylsp = {
+          ruff = {
             enable = true;
           };
 
