@@ -59,11 +59,15 @@
 
             # https://github.com/catppuccin/nvim/tree/main/lua/catppuccin/groups/integrations
             integrations = {
-              blink-cmp = true;
-              coc-nvim = true;
+              blink_cmp = true;
+              coc_nvim = true;
+              diff_view = true;
               fzf = true;
               markview = true;
               neogit = true;
+              noice = true;
+              nvim_surround = true;
+              snacks = true;
               treesitter_context = true;
               gitsigns = true;
               octo = true;
