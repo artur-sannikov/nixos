@@ -104,12 +104,14 @@
           config.settings.nixd =
             let
               flake = "(builtins.getFlake (builtins.toString ./.))";
+              host = ''(builtins.replaceStrings [ "\n" ] [ "" ] (builtins.readFile "/etc/hostname"))'';
+              hostConfig = "(builtins.getAttr ${host} ${flake}.nixosConfigurations)";
             in
             {
               formatting.command = [ "nixfmt" ];
               options = {
-                nixos.expr = "${flake}.nixosConfigurations.desktop.options";
-                home-manager.expr = "${flake}.nixosConfigurations.desktop.options.home-manager.users.type.getSubOptions []";
+                nixos.expr = "${hostConfig}.options";
+                home-manager.expr = "${hostConfig}.options.home-manager.users.type.getSubOptions []";
               };
             };
         };
