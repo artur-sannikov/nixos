@@ -52,12 +52,12 @@
             self.packages.${pkgs.stdenv.hostPlatform.system}.nvim
             openssl
             opentofu
+            oxfmt
             pandoc
             pnpm
             podlet
             poppler
             pre-commit
-            prettier
             proton-vpn-cli
             python313Packages.huggingface-hub
             python313Packages.pip
