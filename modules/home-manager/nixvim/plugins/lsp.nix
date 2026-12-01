@@ -4,9 +4,6 @@
       lualine = {
         enable = true;
       };
-      lsp-format = {
-        enable = true;
-      };
       lsp = {
         enable = true;
         inlayHints = true;
@@ -69,6 +66,7 @@
                 flake = "(builtins.getFlake (builtins.toString ./.))";
               in
               {
+                formatting.command = [ "nixfmt" ];
                 options = {
                   nixos.expr = "${flake}.nixosConfigurations.desktop.options";
                   home-manager.expr = "${flake}.nixosConfigurations.desktop.options.home-manager.users.type.getSubOptions []";
