@@ -12,7 +12,7 @@
         pattern = {
           # javascript template files look better with javascript
           # parser
-          ".*\.js\.j2" = "js";
+          ".*%.js%.j2" = "js";
           ".*/.github/workflows/.*%.ya?ml" = "yaml.ghaction";
           ".*/.forgejo/workflows/.*%.ya?ml" = "yaml.ghaction";
         };
