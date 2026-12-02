@@ -34,6 +34,13 @@
               Guidance = colors.base04;
               Important = colors.base08;
               Title = colors.base0D;
+              Muted = colors.base04;
+              SyntaxCommand = colors.base0D;
+              SyntaxFlag = colors.base0E;
+              SyntaxString = colors.base0B;
+              SyntaxVariable = colors.base0C;
+              SyntaxOperator = colors.base0A;
+              SyntaxComment = colors.base04;
             };
           };
         };
