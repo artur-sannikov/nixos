@@ -47,9 +47,6 @@
             algorithm = "histogram";
             colorMoved = "default";
           };
-          commit = {
-            gpgsign = true;
-          };
         };
         lfs = {
           enable = true;
