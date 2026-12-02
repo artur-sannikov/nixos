@@ -22,7 +22,7 @@
       };
 
     homeManager.niri =
-      { pkgs, ... }:
+      { config, pkgs, ... }:
       let
         create-screenshot = pkgs.writeShellScript "create-screenshot" ''
           ${pkgs.grim}/bin/grim -g "$(${pkgs.slurp}/bin/slurp -c '#ff0000ff')" - | ${pkgs.satty}/bin/satty --filename - --fullscreen --output-filename ~/Pictures/Screenshots/satty-$(date '+%Y%m%d-%H:%M:%S').png
@@ -48,6 +48,13 @@
 
               layout = {
                 gaps = 5;
+                # See Catppuccin Mocha:  https://catppuccin.com/palette/
+                "focus-ring" = {
+                  width = 3;
+                  "active-color" = config.lib.stylix.colors.withHashtag.base0D;
+                  "inactive-color" = config.lib.stylix.colors.withHashtag.base03;
+                  "urgent-color" = config.lib.stylix.colors.withHashtag.base08;
+                };
 
                 preset-column-widths._children = [
                   { proportion = 1.0 / 3.0; }
