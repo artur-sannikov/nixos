@@ -7,9 +7,39 @@
         ripgrep # For the Snacks picker
         nixfmt
         luaPackages.tree-sitter-cli
+
+        # LSPs
+        air-formatter
         ansible
-        ansible-lint
         ansible-language-server
+        bash-language-server
+        dockerfile-language-server
+        harper
+        just-lsp
+        lua-language-server
+        nixd
+        oxfmt
+        ruff
+        taplo
+        texlab
+        tinymist
+        tofu-ls
+        vscode-langservers-extracted
+        yaml-language-server
+
+        # Linters
+        actionlint
+        ansible-lint
+        codespell
+        deadnix
+        # hadolint # Currently broken (2026-12-02)
+        htmlhint
+        shellcheck
+        statix
+        stylelint
+        tflint
+        vale
+        yamllint
       ];
       filetype = {
         pattern = {
