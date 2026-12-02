@@ -6,7 +6,7 @@
       mkVisualizer =
         {
           output,
-          cx ? 960.0,
+          cx ? 760.0,
           cy ? 980.0,
           width ? 1200.0,
           height ? 140.0,
@@ -68,6 +68,10 @@
             # Tuxedo
             audio_visualizer_edp1 = mkVisualizer {
               output = "eDP-1";
+              cx = 822.5;
+              cy = 1030.0;
+              refWidth = 1645.0;
+              refHeight = 1028.0;
             };
           };
     in
