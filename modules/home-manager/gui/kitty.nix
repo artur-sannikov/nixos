@@ -16,7 +16,6 @@
           cursor_shape = "beam";
           cursor_beam_thickness = 1.5;
           cursor_blink_interval = 0;
-          shell = "zsh";
           copy_on_select = "yes";
           tab_title_template = "{fmt.fg.red}{bell_symbol}{activity_symbol}{fmt.fg.tab}{tab.last_focused_progress_percent}{index}:{title}";
           enabled_layouts = "splits:split_axis=horizontal,stack,horizontal,vertical,tall:bias=50;full_size=1;mirrored=true";
