@@ -35,7 +35,7 @@
     };
     keymaps = [
       {
-        key = "<leader>o";
+        key = "<leader>e";
         mode = "n";
         action = ":Oil --float <CR>";
       }
