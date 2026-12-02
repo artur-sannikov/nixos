@@ -5,7 +5,7 @@
 
       sectionTitle = title: {
         type = "custom";
-        format = "${esc}[1m{##8AADF4}${title}${esc}[0m{#}";
+        format = "${esc}[1m{##89B4FA}${title}${esc}[0m{#}";
       };
 
       colorDots = {
@@ -30,9 +30,9 @@
             display = {
               separator = " · ";
               color = {
-                keys = "#A5ADCB";
-                output = "#CAD3F5";
-                separator = "#494D64";
+                keys = "#A6ADC8";
+                output = "#CDD6F4";
+                separator = "#45475A";
               };
             };
 
