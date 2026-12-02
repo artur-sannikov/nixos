@@ -1,11 +1,14 @@
 {
   flake.modules.homeManager.cli =
+    { config, ... }:
     let
       esc = builtins.fromJSON ''"\u001b"'';
+      colors = config.lib.stylix.colors.withHashtag;
+      palette = config.lib.stylix.colors;
 
       sectionTitle = title: {
         type = "custom";
-        format = "${esc}[1m{##89B4FA}${title}${esc}[0m{#}";
+        format = "${esc}[1m{##${palette.base0D}}${title}${esc}[0m{#}";
       };
 
       colorDots = {
@@ -30,9 +33,9 @@
             display = {
               separator = " · ";
               color = {
-                keys = "#A6ADC8";
-                output = "#CDD6F4";
-                separator = "#45475A";
+                keys = colors.base04;
+                output = colors.base05;
+                separator = colors.base03;
               };
             };
 
