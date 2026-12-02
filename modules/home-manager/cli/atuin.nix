@@ -3,6 +3,10 @@
     programs = {
       atuin = {
         enable = true;
+        daemon = {
+          enable = true;
+          logLevel = "warn";
+        };
         enableZshIntegration = true;
         enableBashIntegration = true;
         settings = {
