@@ -1,6 +1,6 @@
 let
   theme = import ./_theme.nix;
-  inherit (theme) barRadius capsuleRadius uiScale;
+  inherit (theme) barRadius uiScale;
 in
 {
   flake.modules.homeManager.noctalia =
@@ -17,9 +17,9 @@ in
         reserve_space = true;
         layer = "top";
 
-        thickness = 50;
-        background_opacity = 0.75;
-        border = "outline";
+        thickness = 30;
+        background_opacity = 0.40;
+        border = "outline_variant";
         border_width = 0.0;
         shadow = true;
         contact_shadow = false;
@@ -30,43 +30,63 @@ in
         radius_bottom_left = barRadius;
         radius_bottom_right = barRadius;
 
-        concave_edge_corners = true;
+        concave_edge_corners = false;
         margin_ends = 100;
-        margin_edge = 0;
+        margin_edge = 4;
         margin_opposite_edge = 0;
         padding = 14;
         widget_spacing = 8;
         hover_highlight = true;
         scale = uiScale;
-        font_weight = 600;
-        font_family = config.stylix.fonts.sansSerif.name;
+        font_weight = 500;
+        font_family = config.stylix.fonts.monospace.name;
 
-        # Default capsule style for all widgets on this bar (see Widget Capsule section)
-        capsule = false;
-        capsule_fill = "surface_variant";
-        capsule_thickness = 0.76; # capsule size across the bar as a fraction of bar thickness (1.0 fills the bar)
-        capsule_radius = capsuleRadius;
-        capsule_opacity = 1.0;
+        capsule = true;
+        capsule_fill = "surface_container";
+        capsule_thickness = 0.84;
+        capsule_opacity = 0.5;
+        capsule_padding = 16;
+        color = "on_surface";
 
         start = [
-          "ram"
+          "network"
           "cpu"
-          "battery"
-        ];
-        center = [
-          "clock"
+          "ram"
+          "tray"
           "media"
         ];
+        center = [
+          "workspaces"
+        ];
         end = [
-          "tray"
+          "clock"
+          "group:sound"
+          "group:display"
+          "battery"
           "notifications"
-          "volume"
-          "bluetooth"
-          "brightness"
           "keyboard_layout"
-          "network"
-          "nightlight"
           "session"
+        ];
+
+        capsule_group = [
+          {
+            id = "sound";
+            padding = 16;
+            opacity = 0.5;
+            members = [
+              "volume"
+              "bluetooth"
+            ];
+          }
+          {
+            id = "display";
+            padding = 16;
+            opacity = 0.5;
+            members = [
+              "brightness"
+              "nightlight"
+            ];
+          }
         ];
       };
     };

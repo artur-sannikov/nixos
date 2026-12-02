@@ -1,42 +1,24 @@
-let
-  theme = import ./_theme.nix;
-  inherit (theme) mocha;
-
-  mkCapsule = fill: {
-    capsule = true;
-    capsule_fill = fill;
-    color = mocha.base;
-  };
-in
 {
   flake.modules.homeManager.noctalia = {
     programs.noctalia.settings.widget = {
-      cpu = mkCapsule mocha.lavender;
-      ram = mkCapsule mocha.blue;
+      clock.format = "%H:%M %a %b %e";
 
-      clock.format = "  %A, %e %B %H:%M";
-      media.hide_when_no_media = true;
+      media = {
+        hide_when_no_media = false;
+        max_length = 240;
+      };
 
-      battery = (mkCapsule mocha.green) // {
+      network.show_label = false;
+
+      battery = {
         hide_when_full = true;
-        hide_when_plugged = false;
       };
 
-      bluetooth = mkCapsule mocha.blue;
-      brightness = mkCapsule mocha.yellow;
-      keyboard_layout = mkCapsule mocha.lavender;
-      network = (mkCapsule mocha.teal) // {
-        show_label = false;
+      workspaces = {
+        style = "regular";
+        show_labels = true;
+        label_source = "id";
       };
-      nightlight = mkCapsule mocha.sky;
-      notifications = (mkCapsule mocha.maroon) // {
-        hide_when_no_unread = true;
-      };
-      session = {
-        color = mocha.text;
-        icon_color = mocha.text;
-      };
-      volume = mkCapsule mocha.sapphire;
     };
   };
 }
