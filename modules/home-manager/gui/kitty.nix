@@ -29,8 +29,6 @@
           "ctrl+f>c" = "new_tab";
           "ctrl+[" = "next_window";
           "ctrl+]" = "previous_window";
-          "ctrl+k" = "neighboring_window up";
-          "ctrl+j" = "neighboring_window down";
 
           "ctrl+f>h" = "move_window left";
           "ctrl+f>l" = "move_window right";
