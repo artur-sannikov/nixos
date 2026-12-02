@@ -36,6 +36,10 @@
             conflictstyle = "zdiff3";
             tool = "nvim";
           };
+          fetch = {
+            prune = true;
+            pruneTags = true;
+          };
           mergetool = {
             prompt = false;
             "nvim" = {
