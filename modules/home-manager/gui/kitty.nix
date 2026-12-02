@@ -42,7 +42,7 @@
           "ctrl+f>p" = "previous_tab";
 
           "ctrl+f>-" = "launch --cwd=current --location=hsplit";
-          "ctrl+'" = "next_layout";
+          "ctrl+apostrophe" = "next_layout";
 
           # Move between tabs
           "ctrl+f>1" = "goto_tab 1";
