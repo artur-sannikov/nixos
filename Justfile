@@ -34,6 +34,10 @@ build host:
     echo "Building configuration for {{ host }}"
     nix build .#nixosConfigurations.{{ host }}.config.system.build.toplevel
 
+diff host=hostname:
+    nix build .#nixosConfigurations.{{ host }}.config.system.build.toplevel --out-link result
+    nvd diff /run/current-system ./result
+
 lint:
     nix run nixpkgs#nixfmt-tree -- --ci .
     statix check --ignore _hardware-configuration.nix .

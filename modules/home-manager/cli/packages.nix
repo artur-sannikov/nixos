@@ -49,6 +49,7 @@
             nextflow
             nixpkgs-review
             nodejs
+            nvd
             self.packages.${pkgs.stdenv.hostPlatform.system}.nvim
             openssl
             opentofu
