@@ -19,16 +19,37 @@ upp input:
     nix flake update {{ input }}
 
 test:
+    #!/usr/bin/env bash
     echo "Testing configuration for {{ hostname }}"
-    sudo nixos-rebuild test --flake .#{{ hostname }}
+    if sudo nixos-rebuild test --flake .#{{ hostname }}; then
+        noctalia msg notification-show '{"app_name":"NixOS","summary":"Test succeeded"}' || true
+    else
+        status=$?
+        noctalia msg notification-show '{"app_name":"NixOS","summary":"Test failed","urgency":"critical","timeout_ms":0}' || true
+        exit $status
+    fi
 
 switch:
+    #!/usr/bin/env bash
     echo "Switching configuration for {{ hostname }}"
-    sudo nixos-rebuild switch --flake .#{{ hostname }}
+    if sudo nixos-rebuild switch --flake .#{{ hostname }}; then
+        noctalia msg notification-show '{"app_name":"NixOS","summary":"Switch succeeded"}' || true
+    else
+        status=$?
+        noctalia msg notification-show '{"app_name":"NixOS","summary":"Switch failed","urgency":"critical","timeout_ms":0}' || true
+        exit $status
+    fi
 
 boot:
+    #!/usr/bin/env bash
     echo "Creating boot entry for {{ hostname }}"
-    sudo nixos-rebuild boot --flake .#{{ hostname }}
+    if sudo nixos-rebuild boot --flake .#{{ hostname }}; then
+        noctalia msg notification-show '{"app_name":"NixOS","summary":"Boot succeeded"}' || true
+    else
+        status=$?
+        noctalia msg notification-show '{"app_name":"NixOS","summary":"Boot failed","urgency":"critical","timeout_ms":0}' || true
+        exit $status
+    fi
 
 build host:
     echo "Building configuration for {{ host }}"
