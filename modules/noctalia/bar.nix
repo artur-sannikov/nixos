@@ -53,9 +53,7 @@ in
 
               start = [
                 "network"
-                "cpu"
-                "ram"
-                "privacy"
+                "group:resources"
                 "tray"
                 "media"
               ];
@@ -71,8 +69,17 @@ in
                 "keyboard_layout"
                 "session"
               ];
-
               capsule_group = [
+                {
+                  id = "resources";
+                  padding = 16;
+                  widget_spacing = 16;
+                  opacity = 0.5;
+                  members = [
+                    "cpu"
+                    "ram"
+                  ];
+                }
                 {
                   id = "sound";
                   padding = 16;
@@ -93,12 +100,8 @@ in
                 }
               ];
             };
-            widget.privacy = {
-              hide_inactive = true;
-            };
           };
         };
       };
-
     };
 }
