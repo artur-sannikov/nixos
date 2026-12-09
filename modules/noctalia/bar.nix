@@ -31,7 +31,7 @@ in
         radius_bottom_right = barRadius;
 
         concave_edge_corners = false;
-        margin_ends = 100;
+        margin_ends = 24;
         margin_edge = 4;
         margin_opposite_edge = 0;
         padding = 14;
