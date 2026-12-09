@@ -99,6 +99,8 @@
 
                 "Mod+D".close-window = { };
 
+                "Mod+M".maximize-window-to-edges = { };
+
                 # Focus: windows
                 "Mod+H".focus-column-left = { };
                 "Mod+L".focus-column-right = { };
