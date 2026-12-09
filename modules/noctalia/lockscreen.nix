@@ -5,18 +5,43 @@
       host = osConfig.networking.hostName;
 
       # That's for centering the clock
-      desktopClockCx = 1468.0;
+      desktopClockCx = 1440.0;
 
-      panel = output: {
-        inherit output;
-        rotation = 0.0;
-        settings = {
-          background = true;
-          background_color = "surface_container";
-          background_opacity = 0.55;
-          background_radius = 16.0;
+      loginBox =
+        {
+          output,
+          cx,
+          cy,
+          refWidth,
+          refHeight,
+        }:
+        {
+          type = "login_box";
+          inherit output cx cy;
+          placement_width = refWidth;
+          placement_height = refHeight;
+          settings = {
+            layout = "compact";
+
+            show_session_buttons = false;
+            show_media = false;
+            show_media_controls = false;
+            show_weather = false;
+
+            show_password_reveal = false;
+            show_login_button = false;
+            show_keyboard_layout = true;
+
+            show_unlock_hint = false;
+            show_caps_lock = true;
+
+            center_password_text = true;
+            background_opacity = 0.0;
+            background_radius = 0.0;
+            input_opacity = 0.4;
+            input_radius = 32.0;
+          };
         };
-      };
 
       widgets =
         if host == "desktop" then
@@ -60,56 +85,25 @@
                 shadow = false;
               };
             };
+
+            "lockscreen-login-box@DP-2" = loginBox {
+              output = "DP-2";
+              cx = desktopClockCx;
+              cy = 1609.0;
+              refWidth = 3072.0;
+              refHeight = 1728.0;
+            };
           }
         else
-          {
-            clock_main = {
-              type = "clock";
-              output = "eDP-1";
-              cx = 960.0;
-              cy = 320.0;
-              placement_width = 1920.0;
-              placement_height = 1080.0;
-              settings = {
-                format = "{:%H:%M}\n{:%A, %B %e}";
-                color = "on_surface";
-                font_family = osConfig.stylix.fonts.monospace.name;
-                background = false;
-                shadow = true;
-              };
-            };
-
-            calendar_main = panel "eDP-1" // {
-              type = "calendar";
-              cx = 480.0;
-              cy = 460.0;
-              placement_width = 1920.0;
-              placement_height = 1080.0;
-              settings = (panel "eDP-1").settings // {
-                show_events = true;
-                show_week_numbers = false;
-              };
-            };
-
-            weather_main = panel "eDP-1" // {
-              type = "weather";
-              cx = 1440.0;
-              cy = 460.0;
-              placement_width = 1920.0;
-              placement_height = 1080.0;
-              settings = (panel "eDP-1").settings;
-            };
-
-            media_main = panel "eDP-1" // {
-              type = "media_player";
-              cx = 960.0;
-              cy = 760.0;
-              placement_width = 1920.0;
-              placement_height = 1080.0;
-            };
-          };
+          { };
     in
     {
+      # One calm transition instead of a random effect from the full pool.
+      programs.noctalia.settings.lockscreen = {
+        transition = [ "fade" ];
+        transition_duration = 900;
+      };
+
       programs.noctalia.settings.lockscreen_widgets = {
         enabled = true;
         schema_version = 2;
