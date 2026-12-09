@@ -4,8 +4,34 @@
     let
       host = osConfig.networking.hostName;
 
-      # That's for centering the clock
-      desktopClockCx = 1440.0;
+      mkClock =
+        {
+          output,
+          cx,
+          cy,
+          refWidth,
+          refHeight,
+          boxWidth,
+          boxHeight,
+          format,
+        }:
+        {
+          type = "clock";
+          inherit output cx cy;
+          placement_width = refWidth;
+          placement_height = refHeight;
+          box_width = boxWidth;
+          box_height = boxHeight;
+          settings = {
+            clock_style = "digital";
+            inherit format;
+            center_text = true;
+            font_family = "Dancing Script";
+            color = "on_surface";
+            background = false;
+            shadow = false;
+          };
+        };
 
       loginBox =
         {
@@ -43,62 +69,64 @@
           };
         };
 
+      mkWidgets =
+        {
+          output,
+          refWidth,
+          refHeight,
+          timeCy,
+          dateCy,
+          loginCy,
+        }:
+        {
+          clock_time = mkClock {
+            inherit output refWidth refHeight;
+            cx = refWidth / 2.0;
+            cy = timeCy;
+            boxWidth = 944.0;
+            boxHeight = 160.0;
+            format = "{:%H:%M %p}";
+          };
+
+          clock_date = mkClock {
+            inherit output refWidth refHeight;
+            cx = refWidth / 2.0;
+            cy = dateCy;
+            boxWidth = 800.0;
+            boxHeight = 110.0;
+            format = "{:%A, %d %B}";
+          };
+
+          "lockscreen-login-box@${output}" = loginBox {
+            inherit output refWidth refHeight;
+            cx = refWidth / 2.0;
+            cy = loginCy;
+          };
+        };
+
       widgets =
         if host == "desktop" then
-          {
-            clock_time = {
-              type = "clock";
-              output = "DP-2";
-              cx = desktopClockCx;
-              cy = 302.0;
-              placement_height = 1728.0;
-              placement_width = 3072.0;
-              box_height = 220.0;
-              box_width = 1000.0;
-              settings = {
-                clock_style = "digital";
-                format = "{:%H:%M %p}";
-                center_text = true;
-                font_family = "Dancing Script";
-                color = "on_surface";
-                background = false;
-                shadow = false;
-              };
-            };
-
-            clock_date = {
-              type = "clock";
-              output = "DP-2";
-              cx = desktopClockCx;
-              cy = 423.0;
-              placement_height = 1728.0;
-              placement_width = 3072.0;
-              box_height = 110.0;
-              box_width = 800.0;
-              settings = {
-                clock_style = "digital";
-                format = "{:%A, %d %B}";
-                center_text = true;
-                font_family = "Dancing Script";
-                color = "on_surface";
-                background = false;
-                shadow = false;
-              };
-            };
-
-            "lockscreen-login-box@DP-2" = loginBox {
-              output = "DP-2";
-              cx = desktopClockCx;
-              cy = 1609.0;
-              refWidth = 3072.0;
-              refHeight = 1728.0;
-            };
+          mkWidgets {
+            output = "DP-2";
+            refWidth = 3072.0;
+            refHeight = 1728.0;
+            timeCy = 302.0;
+            dateCy = 423.0;
+            loginCy = 1609.0;
+          }
+        else if host == "tuxedo" then
+          mkWidgets {
+            output = "eDP-1";
+            refWidth = 1645.0;
+            refHeight = 1028.0;
+            timeCy = 146.0;
+            dateCy = 267.0;
+            loginCy = 909.0;
           }
         else
           { };
     in
     {
-      # One calm transition instead of a random effect from the full pool.
       programs.noctalia.settings.lockscreen = {
         transition = [ "fade" ];
         transition_duration = 900;
