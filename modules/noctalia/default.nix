@@ -26,6 +26,12 @@ in
           sunset = "21:00";
         };
 
+        osd = {
+          orientation = "vertical";
+          position_vertical = "center_right";
+          scale = 1.15;
+        };
+
         brightness.enable_ddcutil = true; # Control brightness with ddcutil
 
         dock = {
