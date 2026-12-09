@@ -45,7 +45,7 @@ in
         capsule_fill = "surface_container";
         capsule_thickness = 0.84;
         capsule_opacity = 0.5;
-        capsule_padding = 16;
+        capsule_padding = 10;
         color = "on_surface";
 
         start = [
