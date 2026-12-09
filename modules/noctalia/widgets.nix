@@ -4,7 +4,7 @@
       clock.format = "%H:%M %a %b %e";
 
       media = {
-        hide_when_no_media = false;
+        hide_when_no_media = true;
         max_length = 240;
       };
 
