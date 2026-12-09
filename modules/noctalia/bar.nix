@@ -52,6 +52,7 @@ in
           "network"
           "cpu"
           "ram"
+          "privacy"
           "tray"
           "media"
         ];
