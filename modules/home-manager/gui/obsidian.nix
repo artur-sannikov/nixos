@@ -5,6 +5,10 @@
       programs.obsidian = {
         enable = true;
 
+        package = pkgs.obsidian.override {
+          commandLineArgs = "--force-device-scale-factor=1.5";
+        };
+
         defaultSettings = {
           corePlugins = [
             "file-explorer"
