@@ -144,6 +144,8 @@
       programs.noctalia.settings.lockscreen = {
         transition = [ "fade" ];
         transition_duration = 900;
+        # TY bluriness is too much on a FullHD screen
+        blur_intensity = if host == "ty" then 0.3 else 0.5;
       };
 
       programs.noctalia.settings.lockscreen_widgets = {
