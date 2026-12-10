@@ -56,12 +56,12 @@ in
                 "group:resources"
                 "tray"
                 "media"
-              ];
-              center = [
                 "workspaces"
               ];
-              end = [
+              center = [
                 "clock"
+              ];
+              end = [
                 "group:sound"
                 "group:display"
                 "battery"
