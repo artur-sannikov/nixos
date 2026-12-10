@@ -84,11 +84,12 @@
               }
             ];
           };
-
           app = {
+            # https://obsidian-typings.github.io/obsidian-typings/public/api/obsidian/internals/app-vault-config/AppVaultConfig
             alwaysUpdateLinks = true;
             newFileLocation = "current";
             vimMode = true;
+            trashOption = "local";
           };
           appearance = {
             accentColor = "";
