@@ -424,6 +424,24 @@
                   ];
                 }
 
+                {
+                  window-rule._children = [
+                    {
+                      match._props.app-id = "Zotero";
+                    }
+                    {
+                      opacity = 0.93;
+                    }
+                    {
+                      background-effect._children = [
+                        {
+                          blur = true;
+                        }
+                      ];
+                    }
+                  ];
+                }
+
                 # {
                 #   window-rule._children = [
                 #     {
