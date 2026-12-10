@@ -11,8 +11,8 @@
           cy,
           refWidth,
           refHeight,
-          boxWidth,
-          boxHeight,
+          timeBoxWidth,
+          timeBoxHeight,
           format,
         }:
         {
@@ -20,8 +20,8 @@
           inherit output cx cy;
           placement_width = refWidth;
           placement_height = refHeight;
-          box_width = boxWidth;
-          box_height = boxHeight;
+          box_width = timeBoxWidth;
+          box_height = timeBoxHeight;
           settings = {
             clock_style = "digital";
             inherit format;
@@ -77,14 +77,17 @@
           timeCy,
           dateCy,
           loginCy,
+          timeBoxWidth ? 944.0,
+          timeBoxHeight ? 160.0,
+          dateBoxWidth ? 800.0,
+          dateBoxHeight ? 110.0,
         }:
         {
           clock_time = mkClock {
             inherit output refWidth refHeight;
             cx = refWidth / 2.0;
             cy = timeCy;
-            boxWidth = 944.0;
-            boxHeight = 160.0;
+            inherit timeBoxWidth timeBoxHeight;
             format = "{:%H:%M %p}";
           };
 
@@ -92,8 +95,8 @@
             inherit output refWidth refHeight;
             cx = refWidth / 2.0;
             cy = dateCy;
-            boxWidth = 800.0;
-            boxHeight = 110.0;
+            timeBoxWidth = dateBoxWidth;
+            timeBoxHeight = dateBoxHeight;
             format = "{:%A, %d %B}";
           };
 
@@ -121,6 +124,17 @@
             refHeight = 1028.0;
             timeCy = 146.0;
             dateCy = 267.0;
+            loginCy = 909.0;
+          }
+        else if host == "ty" then
+          mkWidgets {
+            output = "eDP-1";
+            refWidth = 1536.0;
+            refHeight = 864.0;
+            timeBoxWidth = 912.0;
+            timeBoxHeight = 128.0;
+            timeCy = 144.0;
+            dateCy = 226.0;
             loginCy = 909.0;
           }
         else
