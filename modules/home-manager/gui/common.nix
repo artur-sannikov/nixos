@@ -21,7 +21,6 @@
         ])
         ++ (with pkgs; [
           mattermost-desktop
-          obsidian
           qbittorrent
           seafile-client
           texstudio

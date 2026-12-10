@@ -49,7 +49,11 @@ let
       };
     })
   ]
-  ++ builtins.attrValues self.overlays;
+  ++ builtins.attrValues self.overlays
+  ++ [
+    # https://github.com/karaolidis/nix-obsidian-extensions
+    inputs.nix-obsidian-extensions.overlays.default
+  ];
 in
 {
   flake.modules.nixos.nixpkgs = {
