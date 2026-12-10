@@ -8,9 +8,6 @@
           niri = {
             enable = true;
           };
-          nm-applet = {
-            enable = true;
-          };
         };
         services = {
           gnome = {
@@ -324,12 +321,6 @@
               _children = [
                 {
                   spawn-at-startup._args = [ "noctalia" ];
-                }
-                {
-                  spawn-at-startup._args = [
-                    "nm-applet"
-                    "--indicator"
-                  ];
                 }
 
                 {
