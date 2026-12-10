@@ -133,9 +133,9 @@
             refHeight = 864.0;
             timeBoxWidth = 912.0;
             timeBoxHeight = 128.0;
-            timeCy = 144.0;
-            dateCy = 226.0;
-            loginCy = 909.0;
+            timeCy = 128.0;
+            dateCy = 224.0;
+            loginCy = 864.0;
           }
         else
           { };
