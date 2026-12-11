@@ -19,6 +19,12 @@ in
           corner_radius_scale = 1.4;
           button_borders = false;
           animation.speed = 1.15;
+
+          panel = {
+            transparency_mode = "glass";
+            border_color = "outline_variant";
+            open_near_click_control_center = true;
+          };
         };
 
         nightlight = {
