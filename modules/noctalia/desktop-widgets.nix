@@ -6,12 +6,12 @@
       mkVisualizer =
         {
           output,
-          cx ? 760.0,
+          refWidth ? 1920.0,
+          refHeight ? 1080.0,
+          cx ? refWidth / 2.0,
           cy ? 980.0,
           width ? 1200.0,
           height ? 140.0,
-          refWidth ? 1920.0,
-          refHeight ? 1080.0,
         }:
         {
           type = "audio_visualizer";
@@ -42,10 +42,9 @@
             # Desktop: DP-2, 3840x2160.
             audio_visualizer_dp2 = mkVisualizer {
               output = "DP-2";
-              cx = 1520.0;
-              cy = 2040.0;
+              cy = 2020.0;
               width = 1600.0;
-              height = 180.0;
+              height = 220.0;
               refWidth = 3840.0;
               refHeight = 2160.0;
             };
@@ -68,7 +67,6 @@
             # Tuxedo
             audio_visualizer_edp1 = mkVisualizer {
               output = "eDP-1";
-              cx = 822.5;
               cy = 1030.0;
               refWidth = 1645.0;
               refHeight = 1028.0;
