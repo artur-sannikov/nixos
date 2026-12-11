@@ -442,6 +442,25 @@
                   ];
                 }
 
+                # Semi-transparent Luciole
+                {
+                  window-rule._children = [
+                    {
+                      match._props.app-id = "dev.noctalia.luciole";
+                    }
+                    {
+                      opacity = 0.9;
+                    }
+                    {
+                      background-effect._children = [
+                        {
+                          blur = true;
+                        }
+                      ];
+                    }
+                  ];
+                }
+
                 # {
                 #   window-rule._children = [
                 #     {

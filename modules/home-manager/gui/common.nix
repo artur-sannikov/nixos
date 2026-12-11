@@ -19,6 +19,9 @@
           onlyoffice-desktopeditors
           retext
         ])
+        ++ (with pkgs.master; [
+          luciole
+        ])
         ++ (with pkgs; [
           mattermost-desktop
           qbittorrent

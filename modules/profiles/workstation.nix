@@ -9,6 +9,7 @@
       bluetooth
       fonts
       graphics
+      gvfs
       fwupd
       nvme-rs
       nur
