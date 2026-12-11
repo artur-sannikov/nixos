@@ -15,6 +15,12 @@ in
           high_contrast = false;
         };
 
+        shell = {
+          corner_radius_scale = 1.4;
+          button_borders = false;
+          animation.speed = 1.15;
+        };
+
         nightlight = {
           enabled = true;
           temperature_night = 4500;
