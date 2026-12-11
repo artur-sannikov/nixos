@@ -25,6 +25,11 @@ in
             border_color = "outline_variant";
             open_near_click_control_center = true;
           };
+
+          screen_corners = {
+            enabled = true;
+            size = 15;
+          };
         };
 
         nightlight = {
