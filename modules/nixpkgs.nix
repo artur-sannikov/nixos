@@ -38,15 +38,6 @@ let
         inherit (final.stdenv.hostPlatform) system;
         config = nixpkgsConfig;
       };
-      # mcp 2.x breaks fastmcp-slim, so build mcp-nixos against mcp 1.x
-      # Upstream does it in https://github.com/NixOS/nixpkgs/pull/578808
-      mcp-nixos = prev.mcp-nixos.override {
-        python3Packages = prev.python3Packages.overrideScope (
-          pyFinal: _: {
-            mcp = pyFinal.mcp_1;
-          }
-        );
-      };
     })
   ]
   ++ builtins.attrValues self.overlays
