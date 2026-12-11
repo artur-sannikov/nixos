@@ -25,7 +25,7 @@
           rotation = 0.0;
 
           settings = {
-            bands = 64;
+            bands = 100;
             mirrored = true;
             centered = true;
             show_wave = false;
@@ -42,11 +42,13 @@
             # Desktop: DP-2, 3840x2160.
             audio_visualizer_dp2 = mkVisualizer {
               output = "DP-2";
-              cy = 2020.0;
+              cy = 1728.0;
               width = 1600.0;
-              height = 220.0;
-              refWidth = 3840.0;
-              refHeight = 2160.0;
+              height = 860.0;
+              # 3840x2160 x 1.25 scaling
+              # niri msg outputs
+              refWidth = 3072.0;
+              refHeight = 1728.0;
             };
           }
         else if host == "ty" then
