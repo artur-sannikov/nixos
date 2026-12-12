@@ -16,10 +16,12 @@
               enable = true;
             };
           };
-          fonts = rec {
+          fonts = {
             sizes = {
-              applications = 18;
+              applications = 16;
               terminal = 16;
+              desktop = 14;
+              popups = 14;
             };
             serif = {
               name = "UbuntuSans Nerd Font";
