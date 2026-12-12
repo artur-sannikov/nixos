@@ -53,9 +53,10 @@
     in
     {
       xdg.configFile."luciole/colors.toml".source =
-        (pkgs.formats.toml { }).generate "luciole-colors.toml" {
-          colors = autoPalette;
-          dark = darkPalette;
-        };
+        (pkgs.formats.toml { }).generate "luciole-colors.toml"
+          {
+            colors = autoPalette;
+            dark = darkPalette;
+          };
     };
 }
