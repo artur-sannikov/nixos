@@ -95,8 +95,6 @@
             accentColor = "";
             theme = "obsidian";
             showRibbon = true;
-            interfaceFontFamily = "Inter";
-            textFontFamily = "Inter";
           };
         };
 
