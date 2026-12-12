@@ -24,8 +24,8 @@
               popups = 14;
             };
             serif = {
-              name = "UbuntuSans Nerd Font";
-              package = pkgs.nerd-fonts.ubuntu-sans;
+              name = "Noto Serif";
+              package = pkgs.noto-fonts;
             };
             sansSerif = {
               name = "Inter";
