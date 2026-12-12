@@ -55,6 +55,11 @@
       '';
     in
     {
+      programs.noctalia.settings.wallpaper = {
+        transition = [ "fade" ];
+        transition_duration = 900;
+      };
+
       systemd.user.services.noctalia-wallpaper = {
         Unit.Description = "Apply the scheduled Noctalia wallpaper";
         Service = {
