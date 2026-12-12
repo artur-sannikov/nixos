@@ -62,6 +62,7 @@
             nixvim = {
               enable = false;
             };
+            obsidian.vaultNames = [ "notes" ];
           };
         };
         home = {

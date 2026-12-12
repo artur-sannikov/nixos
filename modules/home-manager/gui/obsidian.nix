@@ -112,8 +112,6 @@
               obsidian-vimrc-support
               omnisearch
             ];
-
-            themes = [ pkgs.obsidianThemes.catppuccin ];
           };
         };
       };
