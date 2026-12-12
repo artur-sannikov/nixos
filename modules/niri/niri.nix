@@ -24,6 +24,23 @@
         create-screenshot = pkgs.writeShellScript "create-screenshot" ''
           ${pkgs.grim}/bin/grim -g "$(${pkgs.slurp}/bin/slurp -c '#ff0000ff')" - | ${pkgs.satty}/bin/satty --filename - --fullscreen --output-filename ~/Pictures/Screenshots/satty-$(date '+%Y%m%d-%H:%M:%S').png
         '';
+
+        # Blurriness for windows
+        blurRule = appId: opacity: {
+          window-rule._children = [
+            { match._props.app-id = appId; }
+            { inherit opacity; }
+            { background-effect._children = [ { blur = true; } ]; }
+          ];
+        };
+
+        # Open window maximized
+        maximizedRule = appId: {
+          window-rule._children = [
+            { match._props.app-id = appId; }
+            { open-maximized = true; }
+          ];
+        };
       in
       {
         wayland.windowManager = {
@@ -365,112 +382,17 @@
                   ];
                 }
 
-                {
-                  window-rule._children = [
-                    {
-                      match._props.app-id = "librewolf";
-                    }
-                    {
-                      open-maximized = true;
-                    }
-                  ];
-                }
+                (maximizedRule "librewolf")
 
-                {
-                  window-rule._children = [
-                    {
-                      match._props.app-id = "firefox";
-                    }
-                    {
-                      open-maximized = true;
-                    }
-                  ];
-                }
+                (maximizedRule "firefox")
 
-                # Semi-transparent Obsidian
-                {
-                  window-rule._children = [
-                    {
-                      match._props.app-id = "md.obsidian.Obsidian";
-                    }
-                    {
-                      opacity = 0.9;
-                    }
-                    {
-                      background-effect._children = [
-                        {
-                          blur = true;
-                        }
-                      ];
-                    }
-                  ];
-                }
+                (blurRule "md.obsidian.Obsidian" 0.9)
 
-                {
-                  window-rule._children = [
-                    {
-                      match._props.app-id = "Mattermost.Desktop";
-                    }
-                    {
-                      opacity = 0.9;
-                    }
-                    {
-                      background-effect._children = [
-                        {
-                          blur = true;
-                        }
-                      ];
-                    }
-                  ];
-                }
+                (blurRule "Mattermost.Desktop" 0.9)
 
-                {
-                  window-rule._children = [
-                    {
-                      match._props.app-id = "Zotero";
-                    }
-                    {
-                      opacity = 0.93;
-                    }
-                    {
-                      background-effect._children = [
-                        {
-                          blur = true;
-                        }
-                      ];
-                    }
-                  ];
-                }
+                (blurRule "Zotero" 0.93)
 
-                # Semi-transparent Luciole
-                {
-                  window-rule._children = [
-                    {
-                      match._props.app-id = "dev.noctalia.luciole";
-                    }
-                    {
-                      opacity = 0.9;
-                    }
-                    {
-                      background-effect._children = [
-                        {
-                          blur = true;
-                        }
-                      ];
-                    }
-                  ];
-                }
-
-                # {
-                #   window-rule._children = [
-                #     {
-                #       match._props.app-id = "brave-browser";
-                #     }
-                #     {
-                #       open-maximized = true;
-                #     }
-                #   ];
-                # }
+                (blurRule "dev.noctalia.luciole" 0.9)
               ];
             };
           };
