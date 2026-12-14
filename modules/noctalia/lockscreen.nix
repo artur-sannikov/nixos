@@ -77,13 +77,14 @@
           timeCy,
           dateCy,
           loginCy,
+          idSuffix ? "",
           timeBoxWidth ? 944.0,
           timeBoxHeight ? 160.0,
           dateBoxWidth ? 800.0,
           dateBoxHeight ? 110.0,
         }:
         {
-          clock_time = mkClock {
+          "clock_time${idSuffix}" = mkClock {
             inherit output refWidth refHeight;
             cx = refWidth / 2.0;
             cy = timeCy;
@@ -91,7 +92,7 @@
             format = "{:%H:%M %p}";
           };
 
-          clock_date = mkClock {
+          "clock_date${idSuffix}" = mkClock {
             inherit output refWidth refHeight;
             cx = refWidth / 2.0;
             cy = dateCy;
@@ -127,16 +128,27 @@
             loginCy = 909.0;
           }
         else if host == "ty" then
-          mkWidgets {
-            output = "eDP-1";
-            refWidth = 1536.0;
-            refHeight = 864.0;
-            timeBoxWidth = 912.0;
-            timeBoxHeight = 128.0;
-            timeCy = 128.0;
-            dateCy = 224.0;
-            loginCy = 864.0;
-          }
+          let
+            mkTyWidgets =
+              output: refWidth: refHeight:
+              let
+                scale = refHeight / 864.0;
+              in
+              mkWidgets {
+                inherit output refWidth refHeight;
+                idSuffix = "@${output}";
+                timeBoxWidth = 912.0 * scale;
+                timeBoxHeight = 128.0 * scale;
+                dateBoxWidth = 800.0 * scale;
+                dateBoxHeight = 110.0 * scale;
+                timeCy = 128.0 * scale;
+                dateCy = 224.0 * scale;
+                loginCy = refHeight - 50.0;
+              };
+          in
+          (mkTyWidgets "eDP-1" 1536.0 864.0)
+          // (mkTyWidgets "HDMI-A-1" 1920.0 1080.0)
+          // (mkTyWidgets "DP-5" 1920.0 1080.0)
         else
           { };
     in
