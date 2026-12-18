@@ -43,7 +43,6 @@
             just
             kubectl
             lynx
-            mat2
             ncdu
             nchat
             nextflow
@@ -93,6 +92,7 @@
           ]
           ++ (with pkgs.stable; [
             hadolint
+            mat2
             multiqc
           ]);
       };
