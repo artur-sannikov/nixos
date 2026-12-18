@@ -59,6 +59,7 @@
             poppler
             pre-commit
             proton-vpn-cli
+            proton-drive-cli
             python313Packages.huggingface-hub
             python313Packages.pip
             radian
