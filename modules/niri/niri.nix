@@ -397,6 +397,11 @@
             };
           };
         };
+
+        # Create directory for screenshots
+        systemd.user.tmpfiles.rules = [
+          "d %h/Pictures/Screenshots 0755 - - -"
+        ];
       };
   };
 }
