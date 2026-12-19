@@ -11,12 +11,8 @@ jobs:
     runs-on: debian-latest
     timeout-minutes: 45
     steps:
-      - name: Install Nix action dependencies
-        run: |
-          apt-get update
-          apt-get install -y --no-install-recommends sudo curl ca-certificates xz-utils
-      - name: Install Nix
-        uses: https://github.com/cachix/install-nix-action@v32
+      - name: Install Lix
+        uses: https://git.asannikov.com/actions/install-lix@v1
       - name: Checkout flake
         uses: actions/checkout@v7
       - name: Check formatting of Nix code
