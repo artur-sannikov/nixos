@@ -38,8 +38,10 @@ jobs:
             connect-timeout = 30
             stalled-download-timeout = 900
             download-attempts = 50
+            post-build-hook = /tmp/nix-post-build.sh
         run: |
           set -euo pipefail
+          sudo rm -rf /homeless-shelter
           if [ -z "$ATTIC_TOKEN" ]; then
             echo "::error::ATTIC_TOKEN is not set"
             exit 1
@@ -52,7 +54,7 @@ jobs:
             --flake .#nixosConfigurations \
             --select 'cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs' \
             --eval-workers 1 \
-            --eval-max-memory-size 7000 \
+            --eval-max-memory-size 8000 \
             --attic-cache main \
             --push-build-closure
 
