@@ -27,6 +27,11 @@ jobs:
       - name: Build systems and push to attic
         env:
           ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
+          NIX_CONFIG: |
+            max-jobs = 1
+            http-connections = 4
+            stalled-download-timeout = 900
+            download-attempts = 10
         run: |
           set -euo pipefail
           if [ -z "$ATTIC_TOKEN" ]; then
