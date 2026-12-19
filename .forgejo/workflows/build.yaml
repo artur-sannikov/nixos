@@ -1,0 +1,51 @@
+name: Build
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build systems and push to attic
+    runs-on: debian-latest
+    timeout-minutes: 240
+    steps:
+      - name: Install Nix action dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends sudo curl ca-certificates xz-utils
+      - name: Install Nix
+        uses: https://github.com/cachix/install-nix-action@v32
+      - name: Checkout flake
+        uses: actions/checkout@v7
+
+      - name: Set up SSH for nix-secrets
+        env:
+          NIX_SECRETS_DEPLOY_KEY: ${{ secrets.NIX_SECRETS_DEPLOY_KEY }}
+        run: |
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$NIX_SECRETS_DEPLOY_KEY" >"$HOME/.ssh/nix-secrets_ed25519"
+          chmod 600 "$HOME/.ssh/nix-secrets_ed25519"
+          ssh-keygen -y -f "$HOME/.ssh/nix-secrets_ed25519" </dev/null >/dev/null \
+            || { echo "::error::NIX_SECRETS_DEPLOY_KEY is not a valid unencrypted OpenSSH key"; exit 1; }
+          ssh-keyscan -t ed25519 codeberg.org >>"$HOME/.ssh/known_hosts" 2>/dev/null
+
+      - name: Build systems and push to attic
+        env:
+          ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ATTIC_TOKEN" ]; then
+            echo "::error::ATTIC_TOKEN is not set"
+            exit 1
+          fi
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nix-secrets_ed25519 -o IdentitiesOnly=yes"
+          nix shell nixpkgs#attic-client -c attic login main https://cache.asannikov.com "$ATTIC_TOKEN"
+          nix run github:Mic92/nix-fast-build -- \
+            --flake .#nixosConfigurations \
+            --select 'cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs' \
+            --skip-cached \
+            --attic-cache main \
+            --push-build-closure
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f "$HOME/.ssh/nix-secrets_ed25519"
