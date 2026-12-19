@@ -34,9 +34,10 @@ jobs:
           NIX_CONFIG: |
             http2 = false
             max-jobs = 1
-            http-connections = 4
+            http-connections = 2
+            connect-timeout = 30
             stalled-download-timeout = 900
-            download-attempts = 10
+            download-attempts = 50
         run: |
           set -euo pipefail
           if [ -z "$ATTIC_TOKEN" ]; then
