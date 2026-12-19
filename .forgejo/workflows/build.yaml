@@ -8,8 +8,12 @@ jobs:
     runs-on: debian-latest
     timeout-minutes: 240
     steps:
-      - name: Install Lix
-        uses: https://git.asannikov.com/actions/install-lix@v1
+      - name: Install Nix action dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends sudo curl ca-certificates xz-utils
+      - name: Install Nix
+        uses: https://github.com/cachix/install-nix-action@v32
       - name: Checkout flake
         uses: actions/checkout@v7
 
@@ -28,6 +32,7 @@ jobs:
         env:
           ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
           NIX_CONFIG: |
+            http2 = false
             max-jobs = 1
             http-connections = 4
             stalled-download-timeout = 900
@@ -43,6 +48,7 @@ jobs:
           nix run github:Mic92/nix-fast-build -- \
             --flake .#nixosConfigurations \
             --select 'cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs' \
+            --eval-workers 2 \
             --skip-cached \
             --attic-cache main \
             --push-build-closure
