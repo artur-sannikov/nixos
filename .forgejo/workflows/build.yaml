@@ -46,6 +46,8 @@ jobs:
           fi
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nix-secrets_ed25519 -o IdentitiesOnly=yes"
           nix shell nixpkgs#attic-client -c attic login main https://cache.asannikov.com "$ATTIC_TOKEN"
+          # Use my attic binary cache for the builds
+          nix shell nixpkgs#attic-client -c attic use main
           nix run github:Mic92/nix-fast-build -- \
             --flake .#nixosConfigurations \
             --select 'cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs' \
