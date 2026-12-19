@@ -131,6 +131,8 @@
                   toggle-overview = { };
                 };
 
+                "Mod+Escape".toggle-keyboard-shortcuts-inhibit = { };
+
                 # Move: workspaces
                 "Mod+Shift+H".move-column-left = { };
                 "Mod+Shift+L".move-column-right = { };
