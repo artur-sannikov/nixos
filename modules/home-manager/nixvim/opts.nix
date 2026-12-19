@@ -60,6 +60,11 @@
         expandtab = true;
         colorcolumn = "80";
         clipboard = "unnamedplus";
+        ignorecase = true;
+        smartcase = true;
+        undofile = true; # Persist undo history across sessions
+        scrolloff = 8; # Begin scrolling at 8 lines
+        sidescrolloff = 8;
         number = true;
         relativenumber = true;
         cursorline = true;
