@@ -38,7 +38,6 @@ jobs:
             connect-timeout = 30
             stalled-download-timeout = 900
             download-attempts = 50
-            post-build-hook = /tmp/nix-post-build.sh
         run: |
           set -euo pipefail
           sudo rm -rf /homeless-shelter
