@@ -1,0 +1,69 @@
+name: Build
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build systems and push to attic
+    runs-on: debian-latest
+    timeout-minutes: 240
+    steps:
+      - name: Install Nix action dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends sudo curl ca-certificates xz-utils
+      - name: Install Nix
+        uses: https://github.com/cachix/install-nix-action@v32
+      - name: Checkout flake
+        uses: actions/checkout@v7
+
+      - name: Set up SSH for nix-secrets
+        env:
+          NIX_SECRETS_DEPLOY_KEY: ${{ secrets.NIX_SECRETS_DEPLOY_KEY }}
+        run: |
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$NIX_SECRETS_DEPLOY_KEY" >"$HOME/.ssh/nix-secrets_ed25519"
+          chmod 600 "$HOME/.ssh/nix-secrets_ed25519"
+          ssh-keygen -y -f "$HOME/.ssh/nix-secrets_ed25519" </dev/null >/dev/null \
+            || { echo "::error::NIX_SECRETS_DEPLOY_KEY is not a valid unencrypted OpenSSH key"; exit 1; }
+          ssh-keyscan -t ed25519 codeberg.org >>"$HOME/.ssh/known_hosts" 2>/dev/null
+
+      - name: Build systems and push to attic
+        env:
+          ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
+          NIX_CONFIG: |
+            http2 = false
+            max-jobs = 1
+            http-connections = 2
+            connect-timeout = 30
+            stalled-download-timeout = 900
+            download-attempts = 50
+            extra-substituters = https://nix-community.cachix.org https://numtide.cachix.org https://nixvim.cachix.org https://lanzaboote.cachix.org https://nix-gaming.cachix.org https://noctalia.cachix.org
+            extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= numtide.cachix.org-1:2ps1kLBUWjxIneOy1Ik6cQjb41X0iXVXeHigGmycPPE= nixvim.cachix.org-1:8xrm/43sWNaE3sqFYil49+3wO5LqCbS4FHGhMCuPNNA= lanzaboote.cachix.org-1:Nt9//zGmqkg1k5iu+B3bkj3OmHKjSw9pvf3faffLLNk= nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4= noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=
+            post-build-hook = /tmp/nix-post-build.sh
+        run: |
+          set -euo pipefail
+          # Clean /homeless-shelter
+          # For some reason rm -rf /homeless-shelter below is not enough
+          printf '#!/bin/sh\nrm -rf /homeless-shelter\n' >/tmp/nix-post-build.sh
+          chmod 0755 /tmp/nix-post-build.sh
+          sudo rm -rf /homeless-shelter
+          if [ -z "$ATTIC_TOKEN" ]; then
+            echo "::error::ATTIC_TOKEN is not set"
+            exit 1
+          fi
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nix-secrets_ed25519 -o IdentitiesOnly=yes"
+          nix shell nixpkgs#attic-client -c attic login main https://cache.asannikov.com "$ATTIC_TOKEN"
+          # Use my attic binary cache for the builds
+          nix shell nixpkgs#attic-client -c attic use main
+          nix run github:Mic92/nix-fast-build -- \
+            --flake .#nixosConfigurations \
+            --select 'cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs' \
+            --eval-workers 1 \
+            --eval-max-memory-size 8000 \
+            --attic-cache main \
+            --push-build-closure
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f "$HOME/.ssh/nix-secrets_ed25519"
