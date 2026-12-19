@@ -50,7 +50,7 @@ jobs:
             --flake .#nixosConfigurations \
             --select 'cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs' \
             --eval-workers 1 \
-            --eval-max-memory-size 6000 \
+            --eval-max-memory-size 7000 \
             --attic-cache main \
             --push-build-closure
 
