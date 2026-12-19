@@ -49,7 +49,8 @@ jobs:
           nix run github:Mic92/nix-fast-build -- \
             --flake .#nixosConfigurations \
             --select 'cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs' \
-            --eval-workers 2 \
+            --eval-workers 1 \
+            --eval-max-memory-size 3072 \
             --skip-cached \
             --attic-cache main \
             --push-build-closure
