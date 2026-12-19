@@ -7,8 +7,9 @@ on:
       - devel
 jobs:
   format:
-    name: Formatting
+    name: Lint and evaluate
     runs-on: debian-latest
+    timeout-minutes: 45
     steps:
       - name: Install Lix
         uses: actions/install-lix@v1
@@ -20,3 +21,21 @@ jobs:
         run: nix run nixpkgs#statix -- check --ignore "_hardware-configuration.nix" .
       - name: Run deadnix
         run: nix run nixpkgs#deadnix -- --fail --exclude modules/hosts/**/_hardware-configuration.nix
+
+      - name: Set up SSH for nix-secrets
+        env:
+          NIX_SECRETS_DEPLOY_KEY: ${{ secrets.NIX_SECRETS_DEPLOY_KEY }}
+        run: |
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$NIX_SECRETS_DEPLOY_KEY" >"$HOME/.ssh/nix-secrets_ed25519"
+          chmod 600 "$HOME/.ssh/nix-secrets_ed25519"
+          ssh-keyscan -t ed25519 codeberg.org >>"$HOME/.ssh/known_hosts" 2>/dev/null
+
+      - name: Check flake
+        run: |
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nix-secrets_ed25519 -o IdentitiesOnly=yes"
+          nix flake check --no-build --show-trace
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f "$HOME/.ssh/nix-secrets_ed25519"
