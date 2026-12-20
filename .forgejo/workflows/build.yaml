@@ -53,41 +53,21 @@ jobs:
           ssh -o BatchMode=yes builder 'nix --version && nix config show | grep -E "^(sandbox|trusted-users|max-jobs|cores)"'
 
       - name: Build systems and push to attic
-        env:
-          ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
-          NIX_CONFIG: |
-            http2 = false
-            max-jobs = 1
-            http-connections = 2
-            connect-timeout = 30
-            stalled-download-timeout = 900
-            download-attempts = 50
-            extra-substituters = https://nix-community.cachix.org https://numtide.cachix.org https://nixvim.cachix.org https://lanzaboote.cachix.org https://nix-gaming.cachix.org https://noctalia.cachix.org
-            extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= numtide.cachix.org-1:2ps1kLBUWjxIneOy1Ik6cQjb41X0iXVXeHigGmycPPE= nixvim.cachix.org-1:8xrm/43sWNaE3sqFYil49+3wO5LqCbS4FHGhMCuPNNA= lanzaboote.cachix.org-1:Nt9//zGmqkg1k5iu+B3bkj3OmHKjSw9pvf3faffLLNk= nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4= noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=
-            post-build-hook = /tmp/nix-post-build.sh
         run: |
-          set -euo pipefail
-          # Clean /homeless-shelter
-          # For some reason rm -rf /homeless-shelter below is not enough
-          printf '#!/bin/sh\nrm -rf /homeless-shelter\n' >/tmp/nix-post-build.sh
-          chmod 0755 /tmp/nix-post-build.sh
-          sudo rm -rf /homeless-shelter
-          if [ -z "$ATTIC_TOKEN" ]; then
-            echo "::error::ATTIC_TOKEN is not set"
-            exit 1
-          fi
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nix-secrets_ed25519 -o IdentitiesOnly=yes"
-          nix shell nixpkgs#attic-client -c attic login main https://cache.asannikov.com "$ATTIC_TOKEN"
-          # Use my attic binary cache for the builds
-          nix shell nixpkgs#attic-client -c attic use main
-          nix run github:Mic92/nix-fast-build -- \
+          nix run nixpkgs#nix-fast-build -- \
             --flake .#nixosConfigurations \
             --select 'cfgs: builtins.mapAttrs (_: c: c.config.system.build.toplevel) cfgs' \
-            --eval-workers 1 \
-            --eval-max-memory-size 8000 \
+            --eval-workers 2 \
+            --remote artur@builder \
+            --always-upload-source \
             --attic-cache main \
-            --push-build-closure
+            --push-build-closure \
+            --no-download
 
-      - name: Remove SSH key
+      - name: Remove SSH keys
         if: always()
-        run: rm -f "$HOME/.ssh/nix-secrets_ed25519"
+        run: |
+          rm -f "$HOME/.ssh/nix-secrets_ed25519"
+          rm -f "$HOME/.ssh/builder_ed25519"
+          rm -f "$HOME/.ssh/config"
