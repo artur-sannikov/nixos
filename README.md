@@ -114,8 +114,28 @@ passwd
 # insert root password
 ```
 
-During the installation you will be prompted to insert the root password
-several times.
+## NixOS Builder Machine
+
+I set up a dedicated VM to build NixOS configurations and pushing them to my
+Attic cache.
+
+Create a machine with 8 CPUs and 16 GiB of memory and follow the instructions
+on setting it up with `nixos-anywhere`.
+
+Create a dedicated Attic token:
+
+```shell
+ssh -t hetzner1 sudo atticd-atticadm make-token \
+     --sub builder --validity 1y --pull main --push main
+```
+
+SSH into the builder machine and
+
+```shell
+read -s ATTIC_TOKEN
+export ATTIC_TOKEN
+attic login main https://cache.asannikov.com $ATTIC_TOKEN
+```
 
 ## Configuration Mirrors
 
