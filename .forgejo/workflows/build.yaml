@@ -28,6 +28,30 @@ jobs:
             || { echo "::error::NIX_SECRETS_DEPLOY_KEY is not a valid unencrypted OpenSSH key"; exit 1; }
           ssh-keyscan -t ed25519 codeberg.org >>"$HOME/.ssh/known_hosts" 2>/dev/null
 
+      - name: Set up SSH for builder
+        env:
+          BUILDER_SSH_KEY: ${{ secrets.BUILDER_SSH_KEY }}
+        run: |
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$BUILDER_SSH_KEY" >"$HOME/.ssh/builder_ed25519"
+          chmod 600 "$HOME/.ssh/builder_ed25519"
+          ssh-keygen -y -f "$HOME/.ssh/builder_ed25519" </dev/null >/dev/null \
+            || { echo "::error::BUILDER_SSH_KEY is not a valid unencrypted OpenSSH key"; exit 1; }
+
+          cat >> "$HOME/.ssh/config" <<EOF
+          Host builder
+            HostName 192.168.20.116
+            User artur
+            IdentityFile $HOME/.ssh/builder_ed25519
+            IdentitiesOnly yes
+            StrictHostKeyChecking accept-new
+          EOF
+          chmod 600 "$HOME/.ssh/config"
+
+      - name: Test builder SSH
+        run: |
+          ssh -o BatchMode=yes builder 'nix --version && nix config show | grep -E "^(sandbox|trusted-users|max-jobs|cores)"'
+
       - name: Build systems and push to attic
         env:
           ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
